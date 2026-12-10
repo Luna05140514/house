@@ -150,7 +150,7 @@ a,button,.chip,.slot{touch-action:manipulation;-webkit-tap-highlight-color:rgba(
 .tlockb{display:block;margin:0;font:inherit;font-weight:800;font-size:17px;border:2px solid #555;background:#fff;color:#333;border-radius:14px;padding:10px 24px;cursor:pointer}
 #tlock{position:fixed;inset:0;z-index:99999;background:#7a2a1a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#tlock[hidden]{display:none}
 #tlock .tlt{font-size:min(28vw,180px);font-weight:900;font-variant-numeric:tabular-nums;line-height:1}#tlock .tll{font-size:22px;font-weight:700;opacity:.9}
-#tlock .tlh{position:absolute;bottom:40px;text-align:center;font-size:16px;opacity:.8}#tlock .tlbar{width:200px;height:8px;border-radius:4px;background:rgba(255,255,255,.25);margin:0 auto 10px;overflow:hidden}#tlock .tlbar i{display:block;height:100%;width:0;background:#fff}
+#tlock .tlbs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:10px}#tlock .tlrb{position:relative;overflow:hidden;font:inherit;font-weight:800;font-size:20px;border:3px solid rgba(255,255,255,.55);background:rgba(0,0,0,.15);color:#fff;border-radius:999px;padding:8px 26px;cursor:pointer;touch-action:none;display:flex;flex-direction:column;align-items:center;line-height:1.2;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#tlock .tlrb small{font-size:12px;font-weight:700;opacity:.8}#tlock .tlrb i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,255,255,.35)}#tlock .tlrb span,#tlock .tlrb small{position:relative}#tlock .tlpb{font:inherit;font-weight:800;font-size:24px;border:3px solid rgba(255,255,255,.85);background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:14px 40px;cursor:pointer;touch-action:manipulation}#tlock .tlh{position:absolute;bottom:40px;text-align:center;font-size:16px;opacity:.8}#tlock .tlbar{width:200px;height:8px;border-radius:4px;background:rgba(255,255,255,.25);margin:0 auto 10px;overflow:hidden}#tlock .tlbar i{display:block;height:100%;width:0;background:#fff}
 html.tlocked,html.tlocked body{overflow:hidden;overscroll-behavior:none}
 .tbank{max-width:520px;margin:16px auto 0;background:#fff;border:1px solid #e6d9cf;border-radius:14px;padding:10px 14px;color:#333}.tbank summary{font-weight:800;cursor:pointer;font-size:17px}
 .tbadd{display:flex;gap:8px;margin:8px 0}.tbadd input,.tblist input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:1px solid #ccc;border-radius:10px;background:#fff;color:#222}
@@ -161,7 +161,8 @@ html.tlocked,html.tlocked body{overflow:hidden;overscroll-behavior:none}
 .tstamp{margin-top:10px;padding-top:10px;border-top:1px dashed #f0b3c2}.tst{display:inline-flex;width:34px;height:34px;border:2.5px solid #c8102e;color:#c8102e;border-radius:50%;align-items:center;justify-content:center;font-weight:900;font-size:16px;transform:rotate(-12deg);background:#fff}.tst.off{opacity:.25}.tswap{font:inherit;font-weight:800;border:0;border-radius:12px;background:#c8102e;color:#fff;padding:8px 16px;margin-top:4px;cursor:pointer}
 .trow3{display:grid;grid-template-columns:repeat(3,auto);gap:8px;width:100%;justify-content:start}.trow3 label{gap:4px!important;white-space:nowrap}.trow3 input{width:52px!important;text-align:center}
 .tnm{font-size:22px;font-weight:900;color:#d9573b;margin-bottom:2px}
-.tusers{display:flex;gap:10px;justify-content:center;margin:4px 0 12px}.tuser{font:inherit;font-weight:800;font-size:18px;border:2px solid #d9573b;color:#d9573b;background:#fff;border-radius:14px;padding:10px 26px;cursor:pointer}.tuser.on{background:#d9573b;color:#fff}
+.tusers{display:flex;gap:10px;justify-content:center;margin:4px 0 12px}.tuser{font:inherit;font-weight:800;font-size:18px;border:3px solid var(--uc,#d9573b);color:var(--uc,#d9573b);background:#fff;border-radius:14px;padding:10px 26px;cursor:pointer}.tuser.on{background:var(--uc,#d9573b);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--uc) 60%,#000)}
+.tfixs{display:flex;gap:10px;justify-content:center;margin:0 0 10px}.tfix{font:inherit;font-weight:800;font-size:17px;border:2px solid var(--uc,#1f2a2e);background:#fff;color:var(--uc,#1f2a2e);border-radius:12px;padding:8px 20px;cursor:pointer}.tfix.on{background:var(--uc,#1f2a2e);color:#fff}
 .tmodes{display:flex;gap:8px;justify-content:center;margin:6px 0 14px}.tmode{font:inherit;font-weight:700;font-size:16px;border:0;border-radius:999px;padding:8px 22px;background:#fff;color:#5b6770;cursor:pointer}.tmode.on{background:#1f2a2e;color:#fff}
 .tring{position:relative;width:min(300px,80vw);margin:0 auto}.tring svg{width:100%;display:block}.tring circle{transition:stroke-dashoffset .25s linear}
 .tin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.tmt{font-size:clamp(44px,12vw,64px);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em}.tml{font-size:16px;opacity:.8}
@@ -234,6 +235,42 @@ table.hl td{text-align:left;font-weight:400}
 .orig{display:flex;gap:8px;margin-top:4px}.orig .ph.tph.bcimg{width:76px;height:76px}.orig .ph.tph.bcimg img{width:76px;height:76px;max-height:none;object-fit:cover}.oc{color:#55626a;font-size:12px}
 .bc.noimg{grid-template-columns:minmax(0,300px) minmax(0,1fr)}.bc.noimg .bcph{display:flex}
 @media(max-width:600px){.bc{grid-template-columns:minmax(0,1fr)}}
+.dr.d10{--k:#6b4fa0}
+.pwrap{--pk:#6b4fa0}
+.ptabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 12px}.ptab{font:inherit;font-weight:800;font-size:16px;border:2px solid var(--pk);background:#fff;color:var(--pk);border-radius:14px;padding:10px 6px;cursor:pointer}.ptab.on{background:var(--pk);color:#fff}
+.psum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:6px 0 14px}.psum div{background:#fff;color:#222;border-radius:16px;padding:12px 14px;border-top:6px solid var(--pk)}.psum small{display:block;color:#666;font-size:13px;font-weight:700}.psum b{font-size:20px}
+.pgrp{background:#f3eefa;color:#222;border-radius:18px;padding:8px 12px 4px;margin-bottom:14px}.pgrp>h3{display:flex;justify-content:space-between;align-items:center;margin:6px 4px 10px;font-size:19px;color:#4a3478}.pgrp>h3 span{font-size:14px;color:#6d5d8a;font-weight:700}
+.pc{display:block;width:100%;text-align:left;font:inherit;background:#fff;color:#222;border:0;border-left:8px solid var(--pk);border-radius:14px;padding:12px 14px;margin:0 0 10px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.06)}
+.pc .pt{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pc .pt b{font-size:18px}.pc .pty{font-size:13px;font-weight:700;background:#ece4f7;color:#4a3478;border-radius:999px;padding:1px 10px}
+.pc .pm{color:#555;font-size:14px;margin-top:2px}.pc .pcov{margin-top:6px;font-size:15px;white-space:pre-line;color:#333;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pc .pk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:14px;color:#444}.pc .pk em{font-style:normal;color:#777}
+.pempty{background:#fff;color:#333;border-radius:18px;padding:22px;text-align:center;margin:10px 0}.pempty p{margin:6px 0}
+.padd{font:inherit;font-weight:800;font-size:17px;width:100%;border:2px dashed var(--pk);background:#fff;color:var(--pk);border-radius:16px;padding:14px;cursor:pointer;margin:4px 0 14px}
+.pdet{background:#fff;color:#222;border-radius:18px;padding:16px 18px;margin:10px 0}.pdet h3{margin:0 0 4px;font-size:22px}.pdet table{width:100%;border-collapse:collapse;font-size:16px}.pdet th{text-align:left;color:#666;font-weight:700;white-space:nowrap;padding:8px 12px 8px 0;vertical-align:top;width:6.5em}.pdet td{padding:8px 0;border-bottom:1px solid #eee;white-space:pre-line}.pdet a{color:#4a3478;font-weight:700}
+.pform{background:#fff;color:#222;border-radius:18px;padding:16px 18px;margin:10px 0}.pform label{display:block;margin:0 0 12px;font-weight:700;font-size:15px}.pform input,.pform select,.pform textarea{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;font-weight:400;padding:9px 10px;border:1px solid #cfc6dc;border-radius:10px;background:#fff;color:#222;margin-top:4px}.pform textarea{min-height:110px}.pform .r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pform fieldset{border:0;border-top:2px solid #ece4f7;padding:10px 0 0;margin:6px 0 4px}.pform legend{color:#4a3478;font-weight:800;padding:0 6px 0 0}
+.pbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.pbtns button{font:inherit;font-weight:800;font-size:16px;border-radius:12px;padding:10px 18px;cursor:pointer;border:2px solid var(--pk);background:#fff;color:var(--pk)}.pbtns .pok{background:var(--pk);color:#fff}.pbtns .pdel{border-color:#c8324b;color:#c8324b;margin-left:auto}
+.pmsg{color:#c8324b;font-weight:700}
+#v-pol table{background:#fff!important;color:#222!important;border-color:#eee!important}#v-pol th,#v-pol td{color:#222!important;background:transparent!important;border-color:#eee!important}#v-pol .pdet th{color:#666!important}#v-pol .pfut thead th{background:#ece4f7!important;color:#4a3478!important}#v-pol .pfut tr.chg th,#v-pol .pfut tr.chg td{background:#faf7ff!important}#v-pol .pfut .ptot{color:#4a3478!important}#v-pol .pfut tbody th small,#v-pol .pit td small{color:#888}#v-pol .pcv td:first-child{color:#333!important}#v-pol .pdet a{color:#4a3478!important}
+#v-pol .pmo.past{opacity:1;background:#f1eef5}#v-pol .pmo.past h4,#v-pol .pmo.past a{color:#888}
+#v-pol input,#v-pol select,#v-pol textarea{background:#fff!important;color:#222!important;color-scheme:light}
+.pppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:0 0 18px}.ppc{display:flex;flex-direction:column;gap:4px;background:#6b4fa0;color:#fff;text-decoration:none;border-radius:20px;padding:16px 18px;min-height:110px;box-shadow:0 6px 0 -2px #4a3478}.ppc:active{transform:translateY(2px)}.ppc b{font-size:24px}.ppc b small{font-size:14px;font-weight:600;opacity:.85;margin-left:6px}.ppc span{font-size:14px;opacity:.95}
+.pfh{margin:6px 0 8px;font-size:18px}.pfam{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:0 0 14px}.pfc{display:flex;flex-direction:column;gap:2px;background:#fff;color:#222;text-decoration:none;border-radius:16px;padding:12px 14px;border-left:8px solid #6b4fa0}.pfc b{font-size:17px;color:#4a3478}.pfc span{font-size:13px;color:#666}
+.pname{font-size:24px;margin:6px 0 10px}.pname small{font-size:15px;color:var(--mute);font-weight:600}
+.pgap ul{list-style:none;margin:8px 0 0;padding:0}.pgap li{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:10px 0;border-top:1px solid #eee;align-items:start}.pgap .gt{grid-row:span 2;width:3.6em;text-align:center;font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;white-space:nowrap;margin-top:2px}.pgap b{font-size:16px}.pgap .gx{font-size:14px;color:#444}.pgap .g2 .gt{background:#fbe3e6;color:#a3243a}.pgap .g1 .gt{background:#fff1cc;color:#7a5300}.pgap .g0 .gt{background:#e2f4e8;color:#1f6b3d}.pgap .gn .gt{background:#ece4f7;color:#4a3478}
+#v-pol .phelp{display:block;font-size:11px;font-weight:600;color:#a3243a!important;white-space:nowrap}.pswipe{font-size:13px;color:var(--mute);text-align:center;margin:0 0 6px}#v-pol .pfut tbody th,#v-pol .pfut thead th:first-child{position:sticky;left:0;background:#fff!important;z-index:1}#v-pol .pfut thead th:first-child{background:#ece4f7!important;z-index:2}#v-pol .pfut tr.chg th{background:#faf7ff!important}
+.punl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.punl span{width:100%;font-size:14px;color:#555}.punl input{font:inherit;font-size:18px;width:6em;padding:6px 8px;border:1px solid #cfc6dc;border-radius:10px;letter-spacing:.2em;text-align:center}.punl button{font:inherit;font-weight:800;border:0;background:#6b4fa0;color:#fff;border-radius:10px;padding:8px 16px;cursor:pointer}.punl em{font-style:normal;width:100%}
+.ptabs{grid-template-columns:1fr 1fr}
+.pgh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 2px;padding:10px 12px;border-radius:14px;background:#fff;color:#4a3478;text-decoration:none;border:2px solid #d9cdea}.pgn{font-size:20px;font-weight:800}.pgn small{font-size:13px;color:#6d5d8a;font-weight:700;margin-left:8px}.pgc{font-size:14px;font-weight:800;background:#6b4fa0;color:#fff;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.pgrp>h3{margin:6px 4px 2px}.pgs{color:#6d5d8a;font-size:14px;font-weight:700;margin:6px 4px 10px}
+.padv{background:#fff;color:#222;border-radius:16px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin:0 0 14px;border-left:8px solid #6b4fa0}.padv a{color:#4a3478;font-weight:800;font-size:17px}
+.pyr{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 10px;font-size:18px}.pyb{font:inherit;border:2px solid #6b4fa0;background:#fff;color:#6b4fa0;border-radius:12px;width:44px;height:40px;cursor:pointer}
+.pmon{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.pmo{background:#fff;color:#222;border-radius:14px;padding:8px 12px;border-top:6px solid #d9cdea}.pmo.big{border-top-color:#6b4fa0}.pmo.past{opacity:.5}
+.pmo h4{display:flex;justify-content:space-between;margin:2px 0 6px;font-size:17px}.pmo h4 span{color:#4a3478}.pmo a{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px dashed #e6dff0;color:#222;text-decoration:none;font-size:14px}.pmo a small{display:block;color:#888;font-size:12px}.pmo a b{white-space:nowrap}
+.pfut{overflow-x:auto;background:#fff;border-radius:14px;margin:0 0 10px}.pfut table{border-collapse:collapse;width:100%;font-size:14px;color:#222;font-variant-numeric:tabular-nums}.pfut th,.pfut td{padding:6px 8px;border-bottom:1px solid #eee;text-align:right;white-space:nowrap}.pfut thead th{background:#ece4f7;color:#4a3478;position:sticky;top:0}.pfut tbody th{text-align:left}.pfut tbody th small{color:#999;font-weight:400;margin-left:4px}.pfut tr.chg td,.pfut tr.chg th{font-weight:800;background:#faf7ff}.pfut .ptot{color:#4a3478;font-weight:800}
+.pit td:first-child,.pit th:first-child{text-align:left;white-space:normal;min-width:12em}.pit td small{display:block;color:#888;font-size:12px}.pit tr.pmain td{font-weight:700}
+.ph4{margin:16px 0 6px;color:#4a3478}.pchg{margin:0;padding-left:20px}.pchg li{margin:3px 0}
+.pdet h3 small{font-size:15px;color:#666;font-weight:600}.pnote{background:#fff4d6;color:#5c4300;border-radius:10px;padding:8px 12px;font-size:14px}
+.pcovg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.pcv{border:1px solid #e6dff0;border-radius:12px;padding:6px 10px}.pcv h4{margin:4px 0;color:#4a3478}.pcv table{width:100%;border-collapse:collapse;font-size:14px}.pcv td{padding:4px 0;border-top:1px dashed #eee}.pcv td:last-child{text-align:right;font-weight:700;white-space:nowrap;padding-left:8px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 
@@ -312,6 +349,18 @@ table.hl td{text-align:left;font-weight:400}
 </svg></div>
 <div class="tx"><b>緊急救難包 <span class="lt" id="kitlt" hidden></span></b><span>避難包裡該有什麼：一樣一樣打勾，看還缺哪些、哪些快過期。</span></div>
 </a>
+<a class="dr d10" href="#policy">
+<div class="art"><svg viewBox="0 0 220 160" aria-hidden="true">
+<ellipse cx="110" cy="148" rx="92" ry="8" fill="#000" opacity=".15"/>
+<rect x="60" y="28" width="92" height="114" rx="10" fill="#e6dcf3" transform="rotate(-6 106 85)"/>
+<rect x="66" y="26" width="92" height="114" rx="10" fill="#fff"/>
+<rect x="80" y="44" width="54" height="7" rx="3.5" fill="#4a3478"/><rect x="80" y="58" width="64" height="5" rx="2.5" fill="#d9cdea"/><rect x="80" y="68" width="48" height="5" rx="2.5" fill="#d9cdea"/>
+<rect x="80" y="78" width="58" height="5" rx="2.5" fill="#d9cdea"/>
+<path d="M146 84l26 9v20c0 16-12 26-26 31c-14-5-26-15-26-31V93z" fill="#8a6cc0" stroke="#fff" stroke-width="4"/>
+<path d="M136 112l7 7 13-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+<div class="tx"><b>保單整理 <span class="lt" id="pollt" hidden></span></b><span>家裡每張保單：保什麼、誰的、保費多少、什麼時候繳。</span></div>
+</a>
 </div>
 </section>
 
@@ -367,6 +416,7 @@ table.hl td{text-align:left;font-weight:400}
 <section class="view" id="v-cal" hidden></section>
 <section class="view" id="v-tmr" hidden></section>
 <section class="view" id="v-kit" hidden></section>
+<section class="view" id="v-pol" hidden></section>
 <section class="view" id="v-sec" hidden></section>
 <section class="view" id="v-cat" hidden></section>
 <section class="view" id="v-pick" hidden>
@@ -856,7 +906,9 @@ const CARDS=[
   {n:'走四方 足弓訂製鞋墊 台北店',role:'矯形鞋店・足弓訂製鞋墊（可線上預約）',img:[],tel:[['店裡電話','0983-713-203']],addr:'台北市中正區汀州路二段236號一樓',hlt:'營業時間',hl:[['一','休息'],['二','09:00–12:00、13:00–21:00'],['三','13:00–21:00'],['四','13:00–21:00'],['五','09:00–12:00、13:30–21:00'],['六','09:00–12:00、13:00–19:00'],['日','休息']]},
   {n:'品協衛浴（品協企業股份有限公司）',who:'家裡馬桶的品牌',role:'歐系精品衛浴門市：GROHE、Dornbracht、KEUCO、Villeroy & Boch、HOESCH',img:[],tel:[['門市電話','02-2563-2266']],addr:'台北市中山區松江路84巷2號（近捷運松江南京站）',hlt:'營業時間',hl:[['一','09:00–18:00'],['二','09:00–18:00'],['三','09:00–18:00'],['四','09:00–18:00'],['五','09:00–18:00'],['六','09:00–17:30'],['日','公休']]},
   {n:'得寶家電',done:'2026/8/18',who:'老闆 徐得寶',role:'家電清洗：洗衣機、冷氣機',img:[],tel:[['老闆手機','0976-708-238']],line:'@kah9398t（商家 LINE）',
-   addrs:[['內湖服務站','台北市內湖區港墘路26巷4號2樓'],['士林服務站','台北市士林區通河東街1段167巷16弄14號'],['板橋服務站','新北市板橋區吳鳳路94-2號3樓'],['新莊服務站','新北市新莊區思源路287巷1弄27號']]}]}];
+   addrs:[['內湖服務站','台北市內湖區港墘路26巷4號2樓'],['士林服務站','台北市士林區通河東街1段167巷16弄14號'],['板橋服務站','新北市板橋區吳鳳路94-2號3樓'],['新莊服務站','新北市新莊區思源路287巷1弄27號']]}]},
+ {id:'food',n:'餐廳美食',k:'#c99a06',s:'雞肉料理',it:[
+  {n:'元榆牧場 FROM FARM 台北北安店',role:'雞肉料理・挑戰雞肉原味的美味極限',img:[],tel:[['店裡電話','02-2532-2558']],line:'@799nuhwj',addr:'台北市中山區北安路572號',hlt:'營業時間',hl:[['一','10:00–20:00'],['二','10:00–20:00'],['三','10:00–20:00'],['四','10:00–20:00'],['五','10:00–20:00'],['六','10:00–20:00'],['日','10:00–20:00']]}]}];
 const WD=['一','二','三','四','五','六','日'];
 const telA=([l,n,t])=>`<a class="tel" href="${t==='sms'?'sms':'tel'}:${n.replace(/-/g,'')}"><small>${l}</small>${n}</a>`;
 function vcard(x){const [k,org,sub,band]=x.vc;const bd=band||k;
@@ -1051,18 +1103,21 @@ function cheerSave(){try{localStorage.setItem('tmCheerList',JSON.stringify(CHEER
 function cheerPick(n){const L=CHEER.map((c,i)=>i).filter(i=>!/十分鐘/.test(CHEER[i]));const pool=L.length?L:CHEER.map((c,i)=>i);let i=pool[Math.floor(Math.random()*pool.length)];if(pool.length>1&&i===TM.lastCh)i=pool[(pool.indexOf(i)+1)%pool.length];TM.lastCh=i;const rem=Math.max(1,Math.round(TM.left/60));return '你已經專注 '+n*10+' 分鐘了，還剩 '+rem+' 分鐘。'+(CHEER.length?CHEER[i]:'繼續加油！')}
 function cheerList(){return CHEER.map((c,i)=>`<li><input type="text" class="tbtx" data-i="${i}" value="${esc(c)}"><button type="button" class="tbsay" data-i="${i}" aria-label="試聽">🔊</button><button type="button" class="tbdel" data-i="${i}" aria-label="刪除">✕</button></li>`).join('')}
 function tmSay(s){TM.msg=s;try{if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(s);u.lang='zh-TW';u.rate=.95;const vs=speechSynthesis.getVoices();const v=vs.find(v=>/zh[-_]TW/i.test(v.lang))||vs.find(v=>/^zh/i.test(v.lang));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}}catch(e){}}
-const TMU=['小甄','芯兒'];
+const TMU=['小甄','芯兒'];const TMC={'小甄':['#1f63d6','#163d80'],'芯兒':['#d6337f','#7d1d4b']};const tmUC=(u,k)=>(TMC[u||TM.user]||TMC['小甄'])[k||0];
 const TM={bell:localStorage.getItem('tmBell')!=='0',bellD:localStorage.getItem('tmBellD')!=='0',user:'小甄',cheer:localStorage.getItem('tmCheer')!=='0',ch:0,mode:'focus',len:{focus:25,break:5},left:25*60,end:0,run:false,iv:null,built:false};
 function tmStamp(){return +(localStorage.getItem('tmStamp_'+TM.user)||0)||0}
 function tmWk(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 function tmSN(){const n=+localStorage.getItem('tmStampN');return n>=1&&n<=50?Math.round(n):5}
 function tmMin(){try{const o=JSON.parse(localStorage.getItem('tmMin_'+TM.user)||'null');return o&&o.wk===tmWk()?+o.m||0:0}catch(e){return 0}}
 function tmMinSet(v){try{localStorage.setItem('tmMin_'+TM.user,JSON.stringify({wk:tmWk(),m:v}))}catch(e){}}
-function tmHearts(){const m=tmMin(),h=Math.floor(m/25),full=Math.floor(h/2),half=h%2,need=25-m%25,H='<svg viewBox="0 0 24 24" class="thrt"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.3 5 6.6 5c2 0 3.3 1 5.4 3 2.1-2 3.4-3 5.4-3 3.3 0 5.6 3.3 4.1 6.8C19.5 16.4 12 21 12 21z" ';
+function tmHM(u){return (u||TM.user)==='芯兒'?15:25}
+function tmHearts(){const hm=tmHM(),m=tmMin(),h=Math.floor(m/hm),full=Math.floor(h/2),half=h%2,need=hm-m%hm,H='<svg viewBox="0 0 24 24" class="thrt"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.3 5 6.6 5c2 0 3.3 1 5.4 3 2.1-2 3.4-3 5.4-3 3.3 0 5.6 3.3 4.1 6.8C19.5 16.4 12 21 12 21z" ';
  const ic=(f)=>H+(f===1?'fill="#e8436b"/></svg>':f===.5?'fill="url(#hh)" stroke="#e8436b" stroke-width="1.5"/></svg>':'fill="none" stroke="#e8436b" stroke-width="1.5"/></svg>');
  const SN=tmSN(),shown=Math.min(full,20),st=tmStamp();return `<div class="thearts"><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="hh"><stop offset="50%" stop-color="#e8436b"/><stop offset="50%" stop-color="#fff"/></linearGradient></defs></svg><b>${TM.user}本週的愛心：${full?full+' 顆'+(half?'半':''):(half?'半顆':'0 顆')}</b><div class="throw">${ic(1).repeat(shown)}${full>20?`<span> ×${full}</span>`:''}${half?ic(.5):''}${!full&&!half?ic(0):''}</div>${full>=SN?`<button type="button" class="tswap">換印章（用掉 ${SN} 顆愛心）</button>`:`<small>集滿 ${SN} 顆愛心可以換印章，每星期一重新累計</small>`}</div>`}
 function tmDone(){try{return JSON.parse(localStorage.getItem('tmDone_'+TM.user)||'{}')}catch(e){return{}}}
-function tmLoad(){try{const l=JSON.parse(localStorage.getItem('tmLen_'+TM.user)||'null');TM.len=l&&l.focus&&l.break?l:{focus:25,break:5}}catch(e){TM.len={focus:25,break:5}}if(!(TM.len.rounds>=1)||(!localStorage.getItem('tmR2b_'+TM.user)&&TM.len.rounds===1))TM.len.rounds=2;try{if(!localStorage.getItem('tmR2b_'+TM.user)){localStorage.setItem('tmLen_'+TM.user,JSON.stringify(TM.len));localStorage.setItem('tmR2b_'+TM.user,'1')}}catch(e){}TM.rnd=1}
+function tmFM(u){return (u||TM.user)==='芯兒'?15:25}
+function tmFix(){const f=TM.len.focus===1?1:tmFM();TM.len.focus=f;TM.len.break=f===1?1:5}
+function tmLoad(){try{const l=JSON.parse(localStorage.getItem('tmLen_'+TM.user)||'null');TM.len=l&&l.focus&&l.break?l:{focus:25,break:5}}catch(e){TM.len={focus:25,break:5}}if(!(TM.len.rounds>=1)||(!localStorage.getItem('tmR2b_'+TM.user)&&TM.len.rounds===1))TM.len.rounds=2;tmFix();try{if(!localStorage.getItem('tmR2b_'+TM.user)){localStorage.setItem('tmLen_'+TM.user,JSON.stringify(TM.len));localStorage.setItem('tmR2b_'+TM.user,'1')}}catch(e){}TM.rnd=1}
 function tmFmt(s){s=Math.max(0,Math.ceil(s));return `${pad(Math.floor(s/60))}:${pad(s%60)}`}
 function tmAC(){try{if(!window._tmAC)window._tmAC=new (window.AudioContext||window.webkitAudioContext)();window._tmAC.resume&&window._tmAC.resume();return window._tmAC}catch(e){return null}}
 const TMW={};
@@ -1078,7 +1133,7 @@ function tmBell(k){try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch
  try{const w=tmWav(k),a=tmAu();a.pause();a.muted=false;a.src=w.url;a.currentTime=0;const p=a.play();p&&p.catch(()=>{});return w.ms}catch(e){return 0}}
 function tmBeep(){try{const C=tmAC();[0,0.35,0.7].forEach(t=>{const o=C.createOscillator(),g=C.createGain();o.frequency.value=880;o.connect(g);g.connect(C.destination);g.gain.setValueAtTime(.001,C.currentTime+t);g.gain.exponentialRampToValueAtTime(.4,C.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.001,C.currentTime+t+.3);o.start(C.currentTime+t);o.stop(C.currentTime+t+.32)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}}
 function tmTick(){if(TM.run){TM.left=(TM.end-Date.now())/1000;if(TM.mode==='focus'&&TM.cheer&&TM.left>5){const n=Math.floor((TM.len.focus*60-TM.left)/600);if(n>TM.ch){TM.ch=n;tmSay(TM.user+'，'+cheerPick(n))}}if(TM.left<=0){TM.run=false;clearInterval(TM.iv);TM.left=0;const Rn=TM.len.rounds||2,nm=TM.user+'，';let wait=0;if(TM.mode==='focus'?TM.bellD:TM.bell)wait=tmBell(TM.mode==='focus'?'down':'up');else tmBeep();const say=s=>{TM.msg=s;if(!wait)tmSay(s)};
- if(TM.mode==='focus'){const d=tmDone(),k=sToday();d[k]=(d[k]||0)+1;try{localStorage.setItem('tmDone_'+TM.user,JSON.stringify(d))}catch(e){}const h0=Math.floor(tmMin()/25);tmMinSet(tmMin()+TM.len.focus);const hg=Math.floor(tmMin()/25)-h0;TM.mode='break';TM.left=TM.len.break*60;say(nm+(Rn>1?'第 '+TM.rnd+' 輪':'')+'專注時間到！'+(hg?'得到'+(hg===1?'半顆':hg%2?Math.floor(hg/2)+' 顆半':hg/2+' 顆')+'愛心💗 ':'')+'休息 '+TM.len.break+' 分鐘。');tmRender();tmGo();return}
+ if(TM.mode==='focus'){const d=tmDone(),k=sToday();d[k]=(d[k]||0)+1;try{localStorage.setItem('tmDone_'+TM.user,JSON.stringify(d))}catch(e){}const h0=Math.floor(tmMin()/tmHM());tmMinSet(tmMin()+TM.len.focus);const hg=Math.floor(tmMin()/tmHM())-h0;const hs=hg?'得到'+(hg===1?'半顆':hg%2?Math.floor(hg/2)+' 顆半':hg/2+' 顆')+'愛心💗 ':'';if((TM.rnd||1)>=Rn){TM.mode='focus';TM.left=TM.len.focus*60;TM.rnd=1;TM.ch=0;say(nm+(Rn>1?Rn+' 輪全部完成，你好棒！':'專注時間到，你好棒！')+hs);tmRender();return}TM.mode='break';TM.left=TM.len.break*60;say(nm+(Rn>1?'第 '+TM.rnd+' 輪':'')+'專注時間到！'+(hg?'得到'+(hg===1?'半顆':hg%2?Math.floor(hg/2)+' 顆半':hg/2+' 顆')+'愛心💗 ':'')+'休息 '+TM.len.break+' 分鐘。');tmRender();tmGo();return}
  else if(TM.rnd<Rn){TM.rnd++;TM.mode='focus';TM.left=TM.len.focus*60;TM.ch=0;say(nm+'休息時間到！開始第 '+TM.rnd+' 輪專注，'+TM.len.focus+' 分鐘。');tmRender();tmGo();return}
  else{TM.mode='focus';TM.left=TM.len.focus*60;TM.rnd=1;say(nm+'休息時間到！'+(Rn>1?Rn+' 輪全部完成，你好棒！':'準備下一輪專注。'));tmRender();return}}}
  tmPaint()}
@@ -1086,22 +1141,21 @@ function tmPaint(){tmLkPaint();const v=el('v-tmr');if(!v||v.hidden)return;const 
  const t=el('tmt');if(t)t.textContent=tmFmt(TM.left);const r=el('tmr');if(r)r.setAttribute('stroke-dashoffset',String(C*(1-p)));
  const s=el('tms');if(s)s.textContent=TM.run?'暫停':(TM.left<tot?'繼續':'開始');const m=el('tmm');if(m)m.textContent=TM.msg||'';
  document.title=TM.run?`${tmFmt(TM.left)} ${TM.mode==='focus'?'專注中':'休息中'}`:'可愛的家'}
-function tmRender(){const v=el('v-tmr');{const sb=v.querySelector('.tsetbox');if(sb&&TM.setOpen)TM.setScroll=sb.scrollTop}const C=2*Math.PI*90,d=tmDone()[sToday()]||0,col=TM.mode==='focus'?'#d9573b':'#2fae5f';
- v.innerHTML=`<a class="back" href="#top">‹ 回可愛的家</a><h2>${TM.user}的專注時間</h2>
-<div class="tusers">${TMU.map(u=>`<button type="button" class="tuser${TM.user===u?' on':''}" data-u="${u}">${u}</button>`).join('')}</div>
+function tmRender(){const v=el('v-tmr');{const sb=v.querySelector('.tsetbox');if(sb&&TM.setOpen)TM.setScroll=sb.scrollTop}const C=2*Math.PI*90,d=tmDone()[sToday()]||0,col=TM.mode==='focus'?tmUC():'#2fae5f';
+ v.innerHTML=`<a class="back" href="#top">‹ 回可愛的家</a><h2 style="color:${tmUC()}">${TM.user}的專注時間</h2>
+<div class="tusers">${TMU.map(u=>`<button type="button" class="tuser${TM.user===u?' on':''}" data-u="${u}" style="--uc:${tmUC(u)}">${u}</button>`).join('')}</div>
+<div class="tfixs" style="--uc:${tmUC()}">${[tmFM(),1].map(f=>`<button type="button" class="tfix${TM.len.focus===f?' on':''}" data-f="${f}">${f} 分鐘</button>`).join('')}</div>
 <div class="tmodes"><button type="button" class="tmode${TM.mode==='focus'?' on':''}" data-m="focus">專注</button><button type="button" class="tmode${TM.mode==='break'?' on':''}" data-m="break">休息</button></div>
 <div class="tring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="none" stroke="#eee" stroke-width="12"/><circle id="tmr" cx="100" cy="100" r="90" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 100 100)"/></svg>
-<div class="tin"><div class="tnm">${TM.user}</div><div id="tmt" class="tmt">${tmFmt(TM.left)}</div><div class="tml">${TM.mode==='focus'?'專注':'休息'}${(TM.len.rounds||2)>1?` · 第 ${TM.rnd||1} / ${TM.len.rounds} 輪`:''}</div></div></div>
+<div class="tin"><div class="tnm" style="color:${tmUC()}">${TM.user}</div><div id="tmt" class="tmt">${tmFmt(TM.left)}</div><div class="tml">${TM.mode==='focus'?'專注':'休息'}${(TM.len.rounds||2)>1?` · 第 ${TM.rnd||1} / ${TM.len.rounds} 輪`:''}</div></div></div>
 <p id="tmm" class="tmm" role="status"></p>
 <div class="tbtns"><button type="button" id="tms" class="tgo" style="background:${col}">開始</button><button type="button" class="treset">重設</button></div>
 <div class="tbtns2"><button type="button" class="tlockb">🔒 鎖定畫面</button><button type="button" class="tsetb">⚙ 設定</button></div>
 ${tmHearts()}
 <div class="tsetm"${TM.setOpen?'':' hidden'}><div class="tsetbox"><div class="tsethd"><b>⚙ 設定</b><button type="button" class="tsetx">完成</button></div>
-<div class="tset"><b>時間與循環設定</b>
-<div class="tpre">${[[25,5],[50,10],[15,3]].map(([f,b])=>`<button type="button" class="tp${TM.len.focus===f&&TM.len.break===b?' on':''}" data-f="${f}" data-b="${b}">${f} / ${b}</button>`).join('')}</div>
-<div class="trow3"><label>專注 <input type="number" class="tlen" data-m="focus" min="1" max="180" value="${TM.len.focus}"></label><label>休息 <input type="number" class="tlen" data-m="break" min="1" max="60" value="${TM.len.break}"></label><label>循環 <input type="number" class="tlen" data-m="rounds" min="1" max="12" value="${TM.len.rounds||2}"> 輪</label></div>
-<p class="snote">專注 → 休息 自動接續，跑完設定的輪數才停。</p></div>
-<div class="tset"><b>愛心換印章</b><label>集滿 <input type="number" id="tmsn" min="1" max="50" value="${tmSN()}"> 顆愛心換 1 個印章</label><p class="snote">每專注 25 分鐘得半顆愛心，小甄、芯兒都用這個數量。</p></div>
+<div class="tset"><b>循環</b><label>專注 → 休息 循環 <input type="number" class="tlen" data-m="rounds" min="1" max="12" value="${TM.len.rounds||2}"> 輪</label>
+<p class="snote">休息固定 5 分鐘（選 1 分鐘時休息 1 分鐘），最後一輪專注完就結束，不用再休息。</p></div>
+<div class="tset"><b>愛心換印章</b><label>集滿 <input type="number" id="tmsn" min="1" max="50" value="${tmSN()}"> 顆愛心換 1 個印章</label><p class="snote">小甄每專注 25 分鐘、芯兒每專注 15 分鐘得半顆愛心；換印章的愛心數兩人一樣。</p></div>
 <label class="tcheer"><input type="checkbox" id="tmbelld"${TM.bellD?' checked':''}> 專注結束播放下課鐘聲</label>
 <label class="tcheer"><input type="checkbox" id="tmbell"${TM.bell?' checked':''}> 休息結束播放上課鐘聲</label>
 <div class="tbells"><button type="button" class="tbelltry" data-k="down">🔔 試聽下課鐘</button><button type="button" class="tbelltry" data-k="up">🔔 試聽上課鐘</button></div>
@@ -1114,8 +1168,12 @@ ${tmHearts()}
 </div></div>`;const sb=v.querySelector('.tsetbox');if(sb)sb.scrollTop=TM.setScroll||0;tmPaint()}
 
 const TL={on:false,hold:null,t0:0,wl:null};
-function tmLkPaint(){if(!TL.on)return;const o=el('tlock');if(!o)return;o.querySelector('.tlt').textContent=tmFmt(TM.left);o.querySelector('.tll').textContent=TM.user+' · '+(TM.mode==='focus'?'專注中':'休息中')+((TM.len.rounds||2)>1?' · 第 '+(TM.rnd||1)+'/'+TM.len.rounds+' 輪':'')+(TM.run?'':'（暫停）');o.style.background=TM.mode==='focus'?'#7a2a1a':'#16572f'}
-function tmLock(){let o=el('tlock');if(!o){o=document.createElement('div');o.id='tlock';o.innerHTML='<div class="tlt"></div><div class="tll"></div><div class="tlh"><div class="tlbar"><i></i></div>長按畫面 3 秒解鎖</div>';document.body.appendChild(o);
+function tmLkPaint(){if(!TL.on)return;const o=el('tlock');if(!o)return;o.querySelector('.tlt').textContent=tmFmt(TM.left);o.querySelector('.tll').textContent=TM.user+' · '+(TM.mode==='focus'?'專注中':'休息中')+((TM.len.rounds||2)>1?' · 第 '+(TM.rnd||1)+'/'+TM.len.rounds+' 輪':'')+(TM.run?'':'（暫停）');const pb=o.querySelector('.tlpb');if(pb)pb.textContent=TM.run?'⏸ 暫停':(TM.left<TM.len[TM.mode]*60?'▶ 繼續':'▶ 開始');o.style.background=TM.mode==='focus'?tmUC(0,1):'#16572f'}
+function tmLock(){let o=el('tlock');if(!o){o=document.createElement('div');o.id='tlock';o.innerHTML='<div class="tlt"></div><div class="tll"></div><div class="tlbs"><button type="button" class="tlpb">⏸ 暫停</button><button type="button" class="tlrb"><i></i><span>↺ 重新開始</span><small>長按 2 秒</small></button></div><div class="tlh"><div class="tlbar"><i></i></div>長按畫面 3 秒解鎖</div>';document.body.appendChild(o);
+ {const pb=o.querySelector('.tlpb');pb.addEventListener('pointerdown',e=>e.stopPropagation());pb.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});pb.addEventListener('click',e=>{e.stopPropagation();const b=el('tms');if(b)b.click();tmLkPaint()})
+  const rb=o.querySelector('.tlrb'),rf=rb.querySelector('i');let rh=null,r0=0;const rs=()=>{clearInterval(rh);rh=null;rf.style.width='0'};
+  rb.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();rs();r0=Date.now();rh=setInterval(()=>{const q=Math.min(1,(Date.now()-r0)/2000);rf.style.width=q*100+'%';if(q>=1){rs();try{navigator.vibrate&&navigator.vibrate(80)}catch(x){}tmSetMode(TM.mode);const b=el('tms');if(b)b.click();tmLkPaint()}},40)});
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>rb.addEventListener(ev,e=>{e.stopPropagation();rs()}));['touchstart','click','contextmenu'].forEach(ev=>rb.addEventListener(ev,e=>{e.stopPropagation();if(ev!=='touchstart'&&e.cancelable)e.preventDefault()},{passive:ev==='touchstart'}))}
  const stop=()=>{clearInterval(TL.hold);TL.hold=null;o.querySelector('.tlbar i').style.width='0'};
  o.addEventListener('pointerdown',e=>{e.preventDefault();stop();TL.t0=Date.now();TL.hold=setInterval(()=>{const p=Math.min(1,(Date.now()-TL.t0)/3000);o.querySelector('.tlbar i').style.width=p*100+'%';if(p>=1){stop();tmUnlock()}},50)});
  ['pointerup','pointercancel','pointerleave'].forEach(ev=>o.addEventListener(ev,stop));
@@ -1135,10 +1193,11 @@ function tmSetMode(m){TM.rnd=1;TM.run=false;clearInterval(TM.iv);TM.ch=0;TM.mode
 document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#v-tmr'))return;
  if(t.closest('#tms')){if(TM.run){TM.run=false;clearInterval(TM.iv);TM.left=(TM.end-Date.now())/1000}else{tmAC();tmUnlockAu();try{if(TM.cheer&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(TM.mode==='focus'?TM.user+'，開始專注':TM.user+'，休息一下');u.lang='zh-TW';u.volume=TM.left<TM.len[TM.mode]*60?0:1;speechSynthesis.speak(u)}}catch(e){}if(TM.mode==='focus'&&TM.left>=TM.len.focus*60)TM.ch=0;TM.end=Date.now()+TM.left*1000;TM.run=true;TM.msg='';clearInterval(TM.iv);TM.iv=setInterval(tmTick,250)}tmPaint();return}
  if(t.closest('.treset')){tmSetMode(TM.mode);return}
+ const fx=t.closest('.tfix');if(fx){if(TM.run&&!confirm('現在正在計時，要改成 '+fx.dataset.f+' 分鐘重新開始嗎？'))return;TM.len.focus=+fx.dataset.f;tmFix();try{localStorage.setItem('tmLen_'+TM.user,JSON.stringify(TM.len))}catch(e){}tmSetMode('focus');return}
  if(t.closest('.tlockb')){tmLock();return}
  if(t.closest('.tsetb')){TM.setOpen=true;TM.setScroll=0;el('v-tmr').querySelector('.tsetm').hidden=false;return}
  if(t.closest('.tsetx')||t.classList.contains('tsetm')){TM.setOpen=false;el('v-tmr').querySelector('.tsetm').hidden=true;return}
- if(t.closest('.tswap')){if(tmMin()>=tmSN()*50&&confirm('用 '+tmSN()+' 顆愛心換 1 個印章？')){tmMinSet(tmMin()-tmSN()*50);tmSay(TM.user+'，恭喜可以換印章囉！');tmRender()}return}
+ if(t.closest('.tswap')){if(tmMin()>=tmSN()*2*tmHM()&&confirm('用 '+tmSN()+' 顆愛心換 1 個印章？')){tmMinSet(tmMin()-tmSN()*2*tmHM());tmSay(TM.user+'，恭喜可以換印章囉！');tmRender()}return}
  const bt=t.closest('.tbelltry');if(bt){tmBell(bt.dataset.k);return}
  if(t.closest('.tbaddb')){const x=el('tbnew'),s=x.value.trim();if(s){CHEER.unshift(s);cheerSave();x.value='';tmBankPaint()}return}
  const bs=t.closest('.tbsay');if(bs){tmSay(TM.user+'，'+(CHEER[+bs.dataset.i]||''));return}
@@ -1149,7 +1208,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest
  const us=t.closest('.tuser');if(us){if(TM.run&&!confirm('現在正在計時，要換成 '+us.dataset.u+' 嗎？'))return;TM.user=us.dataset.u;try{localStorage.setItem('tmUser',TM.user)}catch(e){}tmLoad();tmSetMode('focus')}});
 document.addEventListener('change',e=>{const t=e.target;if(t.classList&&t.classList.contains('tbtx')){const s=t.value.trim(),i=+t.dataset.i;if(s){CHEER[i]=s}else{CHEER.splice(i,1)}cheerSave();tmBankPaint();return}if(t.id==='tmsn'){const n=Math.max(1,Math.min(50,Math.round(+t.value||5)));try{localStorage.setItem('tmStampN',String(n))}catch(e){}tmRender();return}if(t.id==='tmbelld'){TM.bellD=t.checked;try{localStorage.setItem('tmBellD',t.checked?'1':'0')}catch(e){}return}if(t.id==='tmbell'){TM.bell=t.checked;try{localStorage.setItem('tmBell',t.checked?'1':'0')}catch(e){}return}if(t.id==='tmch'){TM.cheer=t.checked;try{localStorage.setItem('tmCheer',t.checked?'1':'0')}catch(e){}if(t.checked)tmSay(TM.user+'，我會陪你一起加油！');return}if(!t.classList||!t.classList.contains('tlen'))return;const v=Math.max(1,Math.min(+t.max,Math.round(+t.value||1)));TM.len[t.dataset.m]=v;try{localStorage.setItem('tmLen_'+TM.user,JSON.stringify(TM.len))}catch(e){}if(!TM.run)tmSetMode(TM.mode)});
 tmLoad();TM.left=TM.len.focus*60;
-const V={cream:'v-cream',kit:'v-kit',top:'v-top',sup:'v-sup',cal:'v-cal',tmr:'v-tmr',cards:'v-cards',home:'v-home',sec:'v-sec',cat:'v-cat',pick:'v-pick'};
+const V={cream:'v-cream',kit:'v-kit',pol:'v-pol',top:'v-top',sup:'v-sup',cal:'v-cal',tmr:'v-tmr',cards:'v-cards',home:'v-home',sec:'v-sec',cat:'v-cat',pick:'v-pick'};
 const el=id=>document.getElementById(id);
 function secView(s){
  const mine=s.home.length&&!s.noMine?`<a class="slot mine" href="#${s.id}-home"><b>家裡現有的${s.name}</b><span>${s.home.map(([,x])=>x.home.t).join('、')}</span><span class="mini">${s.home.filter(([,x])=>x.home.img).map(([,x])=>`<img src="${IMG[x.home.img]}" alt="">`).join('')}</span><span class="go">${s.home.length} 種 ›</span></a>`:'';
@@ -1299,7 +1358,195 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.closest||!t.closes
  if(t.classList.contains('kpf')){d.ppl=d.ppl&&d.ppl.length?d.ppl:[{},{},{}];(d.ppl[+t.dataset.i]=d.ppl[+t.dataset.i]||{})[t.dataset.k]=t.value.trim();kitSave();return}
  if(t.classList.contains('kexpi')){(d.it[t.dataset.id]=d.it[t.dataset.id]||{}).exp=t.value||undefined;kitSave();kitRender()}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.target.closest('.kadd')){e.preventDefault();e.target.closest('.kadd').querySelector('.kaddb').click()}});
-function route(){if(typeof TL!=='undefined'&&TL.on&&location.hash!=='#timer'){history.replaceState(null,'','#timer');return}const h=location.hash.slice(1);let on=h==='cabinet'||h==='home'?'home':'top';if(h==='supplies'||h.startsWith('supplies-')){on='sup';SUP.cat=h.slice(9)}if(h==='calendar'){on='cal'}if(h==='timer'){on='tmr'}if(h==='kit'){on='kit'}if(h==='cream'||h.startsWith('cream-')){on='cream';window.creamRoute&&creamRoute(h==='cream'?'':h.slice(6))}if(h==='cards'){on='cards';el('v-cards').innerHTML=cardsTop()}else if(h.startsWith('cards-')){const c=CARDS.find(c=>'cards-'+c.id===h);if(c){on='cards';el('v-cards').innerHTML=cardsCat(c)}}closeLb();
+
+/* 國泰人壽 家庭保單健檢規劃書（2023/11 製表）整理；it: [名稱, 繳費年期(1=一年期續保), 保額, 年繳保費, 續保到民國幾年(選填)] */
+const POLPPL=[['吳炳旭','','先生'],['李明娟','','小姐'],['吳東霖','','先生'],['鄭惠日','','小姐'],['吳翊甄','','小姐'],['吳佩芯','','小姐']];
+const POLADV={n:'張晏齊、郭秀敏',t:['0931993943','0939014737'],co:'國泰人壽'};
+const POLDEF=[
+{id:'q1',who:'吳炳旭',own:'李明娟',type:'壽險',name:'新鍾情終身壽險',st:'2007-04-13',f:12,acc:'郵局 末四碼 0529（轉帳）',ben:'身故：李明娟\n祝壽：吳炳旭',it:[['新鍾情終身壽險(TW)',20,'10萬',6019],['全意住院醫療健康保險附約(BF_)',1,'計畫M10：日額1000元',6431],['全心住院日額健康保險附約(BG_)',1,'1,000元',8609]]},
+{id:'q2',who:'吳炳旭',own:'李明娟',type:'醫療險',name:'安心保住院醫療終身保險',st:'2008-08-19',f:12,acc:'郵局 末四碼 0529（轉帳）',ben:'身故：李明娟\n祝壽：吳炳旭',it:[['安心保住院醫療終身保險(VR)',20,'1,000元',15800]]},
+{id:'q3',who:'吳炳旭',own:'吳炳旭',type:'壽險',name:'添鑫終身壽險',st:'2009-02-26',f:12,acc:'郵局 末四碼 8551（轉帳）',ben:'身故：李明娟（順位1）\n身故：吳東霖、吳佳樺（順位2）\n祝壽：吳炳旭',it:[['添鑫終身壽險(VV)',6,'43萬',0]],note:'6 年期已繳清，下期保費 0 元。'},
+{id:'q4',who:'吳炳旭',own:'吳炳旭',type:'儲蓄險',name:'樂事年年終身保險',st:'2016-12-30',f:12,acc:'郵局 末四碼 8551（轉帳）',ben:'年金：吳炳旭\n身故：法定繼承人\n祝壽：吳炳旭',it:[['樂事年年終身保險(SF)',6,'350萬',0]],note:'6 年期已繳清，下期保費 0 元。保障總覽列年金／滿期金 9.31萬。'},
+{id:'q5',who:'李明娟',own:'李明娟',type:'壽險',name:'新鍾情終身壽險',st:'2007-04-13',f:12,acc:'郵局 末四碼 0529（轉帳）',ben:'身故：吳炳旭\n祝壽：李明娟',it:[['新鍾情終身壽險(TW)',20,'10萬',5267],['全意住院醫療健康保險附約(BF_)',1,'計畫M10：日額1000元',6699],['全心住院日額健康保險附約(BG_)',1,'1,000元',8609]]},
+{id:'q6',who:'李明娟',own:'李明娟',type:'醫療險',name:'安心保住院醫療終身保險',st:'2008-08-19',f:12,acc:'郵局 末四碼 0529（轉帳）',ben:'身故：吳炳旭\n祝壽：李明娟',it:[['安心保住院醫療終身保險(VR)',20,'1,000元',14305]]},
+{id:'q7',who:'李明娟',own:'李明娟',type:'意外險',name:'GO安家保本定期保險＋傷害附約',st:'2020-05-20',f:12,acc:'台北富邦 末四碼 2530（轉帳）',job:'第 1 類',ben:'滿期：李明娟\n身故：吳炳旭',it:[['GO安家保本定期保險(N62)',10,'1萬',860],['真好骨力傷害保險附約(XJ_)',1,'50萬',3960],['真全方位傷害保險附約-死亡及失能(XK1_)',1,'100萬',1237],['真全方位傷害保險附約-傷害醫療日額(XK2_)',1,'2,000元',1762],['真全方位傷害保險附約-醫療限額(無健保)(XK4_)',1,'5萬',1044]]},
+{id:'q8',who:'吳東霖',own:'李明娟',payer:'李明娟',type:'投資型保單',name:'創世紀變額萬能壽險（丁型）',st:'2007-03-26',f:1,acc:'台北富邦 末四碼 2530（轉帳）',ben:'身故：李明娟\n祝壽：吳東霖',it:[['創世紀變額萬能壽險(丁型)(TE)',99,'300萬',5000]],note:'月繳 5,000 元，一年 60,000 元。保障總覽列保單價值 50.56萬（非即時金額）。規劃書的「願景表」沒有把這張算進去。'},
+{id:'q9',who:'吳東霖',own:'李明娟',type:'壽險',name:'新鍾情終身壽險',st:'2007-04-23',f:12,acc:'郵局 末四碼 6631（轉帳）',job:'第 1 類',ben:'身故：李明娟\n祝壽：吳東霖',it:[['新鍾情終身壽險(TW)',20,'50萬',16087],['全意住院醫療健康保險附約(BF_)',1,'計畫M10：日額1000元',2680],['全心住院日額健康保險附約(BG_)',1,'1,000元',3587],['全方位傷害保險-死殘(BO_)',1,'122萬',1132],['全方位傷害保險-住院日額(BP_)',1,'1,000元',881],['全方位傷害保險-醫療限額(有社保)(BQ_)',1,'5萬',544],['康泰防癌終身健康保險附約A型(D71_)',20,'10單位',3782],['新保順保險費豁免附約(X0_)',1,'',498]],note:'新保順保險費豁免附約(X0_) 契約一覽表寫繳費 20 年，但規劃書的願景表在 20 年後仍列這筆 498 元，這裡照願景表算，請跟顧問確認。'},
+{id:'q10',who:'吳東霖',own:'李明娟',type:'醫療險',name:'安心保住院醫療終身保險',st:'2008-08-19',f:12,acc:'郵局 末四碼 6631（轉帳）',ben:'身故：李明娟\n祝壽：吳東霖',it:[['安心保住院醫療終身保險(VR)',20,'1,000元',10138]]},
+{id:'q18',who:'吳東霖',own:'吳東霖',agn:'',agt:'',type:'癌症險',name:'IN康愛防癌定期健康保險（外溢型）',st:'2026-06-22',f:12,end:'2046-06-21',it:[['IN康愛防癌定期健康保險(外溢型)',20,'100萬',11941]],cov:'第 2 個保單年度起（2027/6/22 起）：\n・初次罹患初期或輕度癌症：10萬（保額 10%）\n・初次罹患重度癌症：100萬（保額 1 倍）\n・初次罹患特定癌症（重度，呼吸道與胸腔器官，例如肺癌）：200萬（保額 2 倍）\n第 1 個保單年度（到 2027/6/21）罹癌只賠第一年保費的 1.02 倍。各項都只賠一次，領了重度給付後保單就結束。',note:'2026 年新保的，不在 2023 年的規劃書裡，資料來自國泰 App 截圖和國泰官網條款。保險期間 20 年，到 2046/6/21。等待期 90 天。FitBack 健康吧等級達標，下一年保費可以折減，所以每年金額可能不一樣；2026 年第一期金額沒看到，先用 11,941 元算。沒有解約金。受益人和扣款帳戶截圖上沒有。'},
+{id:'q19',who:'吳東霖',own:'吳東霖',agn:'',agt:'',type:'意外險',name:'意萬平安傷害定期保險＋好實在自負額住院附約',st:'2024-06-07',f:12,it:[['意萬平安傷害定期保險',20,'1萬',440],['好實在自負額住院醫療健康保險附約',1,'醫療雜費 10萬（自負額 10萬）',0]],cov:'主約 意萬平安（保到 86 歲）：\n・身故或完全失能：保額 1萬（或已繳保費 1.06 倍等，取最高）\n・意外身故：再加 1萬\n・意外失能：500 元～1萬（保額 5%～100%）\n・活到 86 歲：退還主約所繳保費\n附約 好實在自負額住院（一年期，自負額型實支實付）：\n・醫療及雜費：先扣自負額 10萬，超過的部分最多再賠 10萬\n・每日住院：先扣自負額 1,000 元，最多 1,000 元／天\n・門診手術：先扣自負額 1萬，最多 1萬\n・加護病房或燒燙傷病房：5,000 元\n自負額那一段剛好可以用原本全意住院附約（雜費限額 10萬）先賠，兩張加起來雜費大約可以賠到 20萬。',note:'2024 年新保的，不在 2023 年的規劃書裡，資料來自國泰 App 截圖和國泰官網條款。主約下期 2027/6/7 應繳 440 元（已繳 3/20 期）。好實在附約的保費截圖上沒有，這裡先沒算進保費。'},
+{id:'q11',who:'鄭惠日',own:'鄭惠日',type:'長照／失能險',name:'新呵護久久殘廢照護終身保險',st:'2017-10-30',f:12,acc:'郵局 末四碼 6631（轉帳）',job:'第 1 類',ben:'身故：吳東霖（順位1）\n身故：法定繼承人（順位2）\n祝壽：鄭惠日',it:[['新呵護久久殘廢照護終身保險(IG2)',20,'2萬',12989],['新真全意住院醫療健康保險附約(CV_)',1,'計畫M20：日額2000元',5072],['真全方位傷害保險附約-死亡及失能(XK1_)',1,'200萬',2475],['真全方位傷害保險附約-傷害醫療日額(XK2_)',1,'2,000元',1762],['真全方位傷害保險附約-醫療限額(無健保)(XK4_)',1,'5萬',1044]]},
+{id:'q12',who:'吳翊甄',own:'吳東霖',type:'長照／失能險',name:'新呵護久久殘廢照護終身保險',st:'2017-10-30',f:12,acc:'郵局 末四碼 6631（轉帳）',ben:'身故：法定繼承人\n祝壽：吳翊甄',it:[['新呵護久久殘廢照護終身保險(IG2)',20,'2萬',5801]]},
+{id:'q13',who:'吳翊甄',own:'吳東霖',type:'醫療險',name:'新真安順手術醫療終身保險',st:'2017-10-30',f:12,acc:'郵局 末四碼 6631（轉帳）',ben:'身故：法定繼承人\n祝壽：吳翊甄',it:[['新真安順手術醫療終身保險(L62)',20,'1,000元',7465]]},
+{id:'q14',who:'吳翊甄',own:'吳東霖',type:'醫療險',name:'超安心住院醫療終身保險＋附約',st:'2017-10-30',f:12,acc:'郵局 末四碼 6631（轉帳）',job:'第 1 類',ben:'身故：法定繼承人\n祝壽：吳翊甄',it:[['超安心住院醫療終身保險(FV1)',20,'1,000元',8841],['真康愛防癌終身健康保險附約(CL1_)',20,'2單位',11179],['新真全意住院醫療健康保險附約(CV_)',1,'計畫M20：日額2000元',2839],['真安宜保險費豁免附約乙型(X24_)',20,'',1571],['真好骨力傷害保險附約(XJ_)',1,'30萬',1218],['真全方位傷害保險附約-死亡及失能(XK1_)',1,'100萬',376],['真全方位傷害保險附約-傷害醫療日額(XK2_)',1,'1,000元',881],['真全方位傷害保險附約-醫療限額(無健保)(XK4_)',1,'3萬',627]]},
+{id:'q15',who:'吳佩芯',own:'吳東霖',type:'重大傷病險',name:'鍾心滿滿重大傷病定期保險',st:'2022-04-11',f:12,acc:'郵局 末四碼 6631（轉帳）',ben:'滿期：吳佩芯\n身故：法定繼承人',it:[['鍾心滿滿重大傷病定期保險(ZCI)',20,'50萬',11335]]},
+{id:'q16',who:'吳佩芯',own:'吳東霖',type:'醫療險',name:'真好安心住院醫療終身保險＋附約',st:'2022-04-11',f:12,acc:'郵局 末四碼 6631（轉帳）',job:'第 1 類',ben:'身故：法定繼承人\n祝壽：吳佩芯',it:[['真好安心住院醫療終身保險(FV3)',20,'1,000元',9682],['真心康愛防癌終身健康保險附約(CL2_)',20,'2單位',12783],['實全心意住院醫療健康保險附約(CV1_)',1,'計畫M20：日額2000元',3811],['真安宜保險費豁免附約乙型(X26_)',20,'',2292],['珍愛寶貝一年定期傷害醫療保險附約(無身故給付)(XN3_)',1,'2單位',1525,126]]},
+{id:'q17',who:'吳佩芯',own:'吳東霖',type:'醫療險',name:'真順心手術醫療終身保險',st:'2022-04-11',f:12,acc:'郵局 末四碼 6631（轉帳）',ben:'身故：法定繼承人\n祝壽：吳佩芯',it:[['真順心手術醫療終身保險(L65)',20,'1,000元',7880]]}
+].map(x=>({co:'國泰人壽',lock:1,agn:POLADV.n,agt:POLADV.t.join('、'),...x}));
+/* 當年度保障總覽（規劃書第 6–11 頁），只列有金額的項目 */
+const POLCOV={
+'吳炳旭':[['疾病醫療',[['住院日額保險金','3,300元~5,300元'],['出院療養金','1,000元'],['每日加護病房','4,000元'],['住院前後門診','250元'],['急診保險金','1,000元'],['緊急醫療轉送','2,000元']]],['手術醫療',[['門診手術','3,250元~8.2萬'],['門診手術療養','625元~4萬'],['住院手術','4,250元~8.3萬'],['住院手術療養、慰問、看護','625元~4萬']]],['實支實付',[['每日住院限額','1,000元'],['醫療及雜項限額','10萬']]],['意外醫療',[['住院日額保險金','3,300元~5,300元'],['出院療養金／回診金','1,000元'],['每日加護病房','4,000元'],['每日燒燙傷病房','4,000元'],['住院前後門診','250元'],['急診保險金','1,000元'],['緊急醫療轉送','2,000元']]],['重疾給付',[['重大疾病給付','5萬'],['生命末期提前給付','5萬']]],['癌症醫療',[['住院日額保險金','3,300元~5,300元'],['出院療養金／在家療養金','1,000元'],['每日加護病房','4,000元'],['住院前後門診','250元'],['急診保險金','1,000元'],['緊急醫療轉送','2,000元']]],['失能給付',[['失能關懷保險金','4萬~10萬']]],['生存給付',[['年金／滿期金','9.31萬']]],['身故給付',[['一般身故','648.48萬'],['意外身故（含一般身故）','648.48萬'],['癌症身故（含一般身故）','648.48萬']]]],
+'李明娟':[['疾病醫療',[['住院日額保險金','3,300元~5,300元'],['出院療養金','1,000元'],['每日加護病房','4,000元'],['住院前後門診','250元'],['急診保險金','1,000元'],['緊急醫療轉送','2,000元']]],['手術醫療',[['門診手術','3,250元~8.2萬'],['門診手術療養','625元~4萬'],['住院手術','4,250元~8.3萬'],['住院手術療養、慰問、看護','625元~4萬']]],['實支實付',[['傷害醫療限額','5萬'],['每日住院限額','1,000元'],['醫療及雜項限額','10萬']]],['意外醫療',[['住院日額保險金','5,300元~7,300元'],['出院療養金／回診金','2,000元'],['每日加護病房','8,000元'],['每日燒燙傷病房','8,000元'],['住院前後門診','250元'],['意外骨折','3,750元~40萬'],['意外脫臼手術','5萬~15萬'],['急診保險金','1,000元'],['緊急醫療轉送','2,000元']]],['重疾給付',[['重大疾病給付','5萬'],['生命末期提前給付','5萬']]],['癌症醫療',[['住院日額保險金','3,300元~5,300元'],['出院療養金／在家療養金','1,000元'],['每日加護病房','4,000元'],['住院前後門診','250元'],['急診保險金','1,000元'],['緊急醫療轉送','2,000元']]],['失能給付',[['意外傷害失能保險金','7.5萬~150萬'],['失能關懷保險金','4萬~10萬'],['每月生活照護保險金','1萬~2萬']]],['身故給付',[['一般身故','291.15萬'],['意外身故（含一般身故）','441.15萬'],['癌症身故（含一般身故）','291.15萬']]]],
+'吳東霖':[['疾病醫療',[['住院日額保險金','3,300元~5,300元'],['出院療養金','1,000元'],['每日加護病房','4,000元'],['住院前後門診','250元'],['急診保險金','1,000元'],['緊急醫療轉送','2,000元']]],['手術醫療',[['門診手術','3,250元~8.2萬'],['門診手術療養','625元~4萬'],['住院手術','4,250元~8.3萬'],['住院手術療養、慰問、看護','625元~4萬']]],['實支實付（原有＋2024 好實在 累加）',[['醫療及雜項限額','合計 20萬（原有 10萬＋好實在 10萬，好實在要超過 10萬才開始賠）'],['每日住院限額','合計 2,000元（原有 1,000＋好實在 1,000，好實在先扣 1千）'],['門診手術限額','1萬（好實在，先扣 1萬）'],['傷害醫療限額','5萬']]],['意外醫療',[['住院日額保險金','4,300元~6,300元'],['出院療養金／回診金','1,500元'],['每日加護病房','6,000元'],['每日燒燙傷病房','6,000元'],['住院前後門診','250元'],['急診保險金','1,000元'],['緊急醫療轉送','2,000元']]],['重疾給付',[['重大疾病給付','25萬'],['生命末期提前給付','25萬']]],['癌症醫療',[['癌症手術','2萬'],['住院日額保險金','5,300元~7,300元'],['出院療養金／在家療養金','2,000元'],['每日加護病房','4,000元'],['門診保險金','1,000元'],['住院前後門診','250元'],['急診保險金','1,000元'],['緊急醫療轉送','2,000元'],['初次罹患原位癌','2萬'],['初次罹癌','10萬'],['骨髓移植','30萬'],['化學治療','2,000元'],['放射線醫療','2,000元']]],['失能給付',[['意外傷害失能保險金','6.1萬~122萬'],['失能關懷保險金','20萬~50萬'],['每月生活照護保險金','6,100元~1.22萬']]],['身故給付',[['一般身故','417.76萬'],['意外身故（含一般身故）','539.76萬'],['癌症身故（含一般身故）','417.76萬'],['保單價值（非即時金額）','50.56萬']]],['2024 年新保 意萬平安＋好實在',[['加護病房或燒燙傷病房','5,000元'],['意外傷害失能','500元~1萬'],['一般身故','1萬'],['意外身故（含一般身故）','2萬'],['癌症身故（含一般身故）','1萬'],['86 歲滿期','退還主約保費']]],['癌症一次金（2026 年新保 IN康愛防癌，2027/6/22 起）',[['初次罹患初期或輕度癌症','10萬'],['初次罹患重度癌症','100萬'],['初次罹患特定癌症（重度，胸腔器官）','200萬']]]],
+'鄭惠日':[['疾病醫療',[['住院日額保險金','2,000元']]],['手術醫療',[['門診手術','1,000元']]],['實支實付',[['傷害醫療限額','5萬'],['每日住院限額','2,000元'],['醫療及雜項限額','20萬']]],['意外醫療',[['住院日額保險金','4,000元'],['出院療養金／回診金','1,000元'],['每日加護病房','4,000元'],['每日燒燙傷病房','4,000元']]],['癌症醫療',[['住院日額保險金','2,000元']]],['失能給付',[['意外傷害失能保險金','10萬~200萬'],['失能關懷保險金','2.4萬~48萬'],['失能生活扶助保險金','24萬'],['每月生活照護保險金','2萬~4萬']]],['身故給付',[['一般身故','9.73萬'],['意外身故（含一般身故）','209.73萬'],['癌症身故（含一般身故）','9.73萬']]]],
+'吳翊甄':[['疾病醫療',[['住院日額保險金','3,000元~4,000元'],['出院療養金','500元'],['每日加護病房','2,000元'],['住院前後門診','250元']]],['手術醫療',[['特定處置保險金','500元~4萬'],['門診手術','3,250元~8.2萬'],['住院手術','4,250元~8.3萬'],['住院手術療養、慰問、看護','3,000元'],['重大手術','5萬~8萬'],['重大手術療養、慰問、看護','2.5萬~4萬'],['意外創傷縫合處置','500元~1,000元']]],['實支實付',[['傷害醫療限額','3萬'],['每日住院限額','2,000元'],['醫療及雜項限額','20萬']]],['意外醫療',[['住院日額保險金','4,000元~5,000元'],['出院療養金／回診金','1,000元'],['每日加護病房','4,000元'],['每日燒燙傷病房','4,000元'],['住院前後門診','250元'],['意外骨折','2,250元~24萬'],['意外脫臼手術','3萬~9萬']]],['重疾給付',[['重大疾病暨特定傷病保險金','10萬（提前）']]],['癌症醫療',[['癌症手術','3萬'],['住院日額保險金','5,000元~6,000元'],['出院療養金／在家療養金','500元'],['每日加護病房','2,000元'],['門診保險金','1,000元'],['住院前後門診','250元'],['初次罹患原位癌','1.2萬'],['初次罹癌','6萬'],['癌症特別看護保險金','3萬'],['骨髓移植','24萬'],['化學治療','2,000元'],['放射線醫療','2,000元']]],['失能給付',[['意外傷害失能保險金','6.5萬~130萬'],['失能關懷保險金','2.4萬~48萬'],['失能生活扶助保險金','24萬'],['每月生活照護保險金','1萬~2萬']]]],
+'吳佩芯':[['疾病醫療',[['住院日額保險金','3,000元'],['出院療養金','500元'],['每日加護病房','3,000元'],['住院前後門診','250元']]],['手術醫療',[['特定處置保險金','500元~4萬'],['門診手術','4,000元~8.1萬'],['住院手術','6,000元~8.3萬'],['住院手術療養、慰問、看護','3,000元'],['意外創傷縫合處置','500元~1,000元']]],['實支實付',[['特定處置保險金限額（自負1千）','2萬'],['門診手術限額（自負1千）','2萬'],['傷害醫療限額','6萬'],['每日住院限額','2,000元'],['醫療及雜項限額','20萬']]],['意外醫療',[['住院日額保險金','5,000元'],['出院療養金／回診金','500元'],['每日加護病房','9,000元'],['每日燒燙傷病房','9,000元'],['住院前後門診','250元'],['意外骨折','450元~4.8萬'],['意外脫臼手術','6,000元~1.8萬']]],['重疾給付',[['重大傷病保險金－慢性精神病','10萬'],['重大傷病','50萬']]],['癌症醫療',[['癌症手術','3萬'],['住院日額保險金','5,000元'],['出院療養金／在家療養金','500元'],['每日加護病房','3,000元'],['門診保險金','1,000元'],['住院前後門診','250元'],['初次罹患原位癌','1.2萬'],['初次罹癌','6萬'],['癌症特別看護保險金','3萬'],['骨髓移植','24萬'],['化學治療','2,000元'],['放射線醫療','2,000元']]]]};
+const POLCOVNOTE={'李明娟':'這份總覽是規劃書上的數字，身故金額裡還包含已經從這裡拿掉的美元終身壽險。','吳翊甄':'未滿 15 歲，依保險法身故時只退還所繳保費加利息，所以總覽沒有身故金額。','吳佩芯':'未滿 15 歲，依保險法身故時只退還所繳保費加利息，所以總覽沒有身故金額。'};
+/* ===== 保單整理 ===== */
+const POLT=['壽險','醫療險','意外險','癌症險','重大傷病險','長照／失能險','儲蓄險','投資型保單','汽機車險','住宅火險','旅平險','其他'];
+const POLF=[[12,'年繳'],[6,'半年繳'],[3,'季繳'],[1,'月繳'],[0,'躉繳（一次繳清）']];
+const POLDEFID=new Set(POLDEF.map(x=>x.id));
+/* 保單號碼：每人用自己的生日（月日 4 碼）解鎖，PBKDF2 + AES-GCM 加密，頁面上沒有明碼 */
+const POLENC={"吳炳旭": ["B+GBtFwZFqrGqDcK7Uchyg==", "Hiv5u5q0vaQpMQiH", "+FldIWCZqBA6wPScnwAFHp/Yipk6UjzI+l5azocOm/FsMIxaxbKWSdfH+kHFfaaYJOTzmTWg0qyprTf50pcKTEJHTyh8hrMBPVpIYK4QNekfqngaioRP8bQ="], "李明娟": ["FkGgXZGGWHMQxbIlUoswBw==", "9928qj7m8mnJuo7T", "9SOJtLA9wz04YNMoI8l6qKBi2TI+dyScucYqw9YujvLRyWRZvBNbuxWPlN/dWv/TjxUBw+yFVY/N9mGi2Rn2ap+cDpPckPI="], "吳東霖": ["7sd+UqNRu2zIrKTg1bDlWA==", "tZde8k4RvNCca6Fr", "OO/b6XYAEqntsC+XJyttaBknWHsKcKNnX8nij7EOrJZRZEigsf7D68jZYzcoAc+ls6KRq4p7GS1gd7BcEejrCKExTsoLHlqcueHEm6xQqvOzUzEqJpTmnis1Tr0nFvHJQQITSK5UZH9fyCViuSs="], "鄭惠日": ["FBTKmfzDrdjrIAE89cJTcQ==", "NDb79pi0tQN7krtU", "DfU9p8jtB4GDortnMysnDKmCCPL7Wc647q3LjyfH8yEEOzrB"], "吳翊甄": ["mvu8yIvBjJ4vWLqEqfmNpw==", "0rzGLfhpBcD/y7Mk", "pHTbWPk1U0gRhiv6nDg1em/jOYmN+bAIiJchpiwS6vSUOyzxfZs5lX/k2m9Vtwj1q8VEbF9E25VuUxLT27eDRwKKTruvslyz3Vo="], "吳佩芯": ["zuAtuskqolbEMXMlX9CMgg==", "D0wHsv5zLrWZZ3fo", "LkMOk150ji0SmWk3esXf3GMXJFv+DZ2f9Pp9IM4vSHbUp/UUDJXA1EPoqymkkjKgc3KZl+4i7/4BfaZucFNhWN+jaed/9dP6+O0="]};
+const POLNO={};
+async function polUnlock(w,pw){const e=POLENC[w];if(!e)return false;pw=String(pw).replace(/\D/g,'');if(pw.length===3)pw='0'+pw;
+ const d=a=>Uint8Array.from(atob(a),c=>c.charCodeAt(0));
+ try{const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d(e[0]),iterations:300000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:d(e[1])},key,d(e[2]));Object.assign(POLNO,JSON.parse(new TextDecoder().decode(pt)));return true}catch(err){return false}}
+const polNo=x=>x.lock?POLNO[x.id]||'':x.no||'';
+const POL={items:[],mode:'load',by:'who',yr:new Date().getFullYear(),started:false};
+async function polInit(){
+ if(POL.started)return;POL.started=true;
+ const t=setTimeout(()=>{if(POL.mode==='load'){POL.mode='local';polLocal();polRender()}},10000);
+ try{const [db,u]=await Promise.all([claude.use('db'),claude.use('user')]);const id=u&&await u.id();
+  if(!db||!id){clearTimeout(t);POL.mode='local';polLocal();polRender();return}
+  POL.ref=db.doc('data/users/'+id+'/policy');
+  POL.ref.onSnapshot(s=>{if(s.metadata.fromCache&&POL.mode!=='load')return;clearTimeout(t);POL.mode='db';const d=s.exists&&s.data();POL.items=d&&Array.isArray(d.items)?d.items.map(x=>({...x})):[];polRender()},
+   e=>{clearTimeout(t);if(POL.mode==='load'){POL.mode='local';polLocal()}polRender()});
+ }catch(e){clearTimeout(t);POL.mode='local';polLocal();polRender()}}
+function polLocal(){try{POL.items=JSON.parse(localStorage.getItem('policy')||'[]')}catch(e){POL.items=[]}}
+async function polSave(){
+ if(POL.mode!=='db'){try{localStorage.setItem('policy',JSON.stringify(POL.items))}catch(e){}polRender();return}
+ polRender();
+ if(POL.busy){POL.next=true;return}
+ POL.busy=true;try{do{POL.next=false;await POL.ref.set({items:POL.items.map(x=>({...x}))})}while(POL.next)}
+ catch(e){const m=el('polmsg');if(m)m.textContent='這次沒有存成功，請再試一次。'}
+ POL.busy=false}
+function polAll(){const own=new Map(POL.items.map(o=>[o.id,o]));
+ const base=POLDEF.filter(d=>!(own.get(d.id)||{}).hide).map(d=>own.has(d.id)?{...d,...own.get(d.id),it:d.it,st:d.st,f:d.f}:d);
+ return [...base,...POL.items.filter(o=>!o.hide&&!POLDEFID.has(o.id))]}
+const money=n=>Math.round(n).toLocaleString('zh-TW');
+const mg=y=>y-1911;
+/* 某一年這張保單的保費（有細項的照繳費年期算） */
+function polItOn(x,Y){const S=+x.st.slice(0,4);return x.it.filter(i=>Y>=S&&(i[1]===1?(!i[4]||Y<=i[4]+1911):Y<=S+i[1]-1))}
+function polPays(x,Y){const out=[];
+ if(x.it){const amt=polItOn(x,Y).reduce((a,i)=>a+i[3],0);if(!amt)return out;const [,m,d]=x.st.split('-').map(Number);
+  if(+x.f===1){for(let k=1;k<=12;k++)out.push({d:ymd(new Date(Y,k-1,d)),amt})}else out.push({d:ymd(new Date(Y,m-1,d)),amt});return out}
+ const p=+String(x.prem||'').replace(/[^\d.]/g,''),f=+x.f;if(!p||!x.pay)return out;
+ if(!f){if(+x.pay.slice(0,4)===Y)out.push({d:x.pay,amt:p});return out}
+ const a=pd(x.pay);for(let k=-1200;k<1200;k+=f){const dd=new Date(a.getFullYear(),a.getMonth()+k,a.getDate());if(dd.getFullYear()===Y){const s=ymd(dd);if(!x.end||s<=x.end)out.push({d:s,amt:p})}}
+ return out}
+function polYr(x,Y){return polPays(x,Y).reduce((a,p)=>a+p.amt,0)}
+function polNext(x){const t=sToday(),Y=new Date().getFullYear();for(let y=Y;y<=Y+2;y++){const p=polPays(x,y).find(p=>p.d>=t);if(p)return p}return null}
+function polLv(x){const n=polNext(x);return n&&diffD(n.d)<=30?2:0}
+function polLt(){const e=el('pollt');if(!e)return;const l=Math.max(0,...polAll().map(polLv));e.hidden=!l;e.className='lt '+(LTN[l]||'')}
+function pol12(x){const t=sToday(),e=addD(t,365),Y=new Date().getFullYear();let s=0;for(let y=Y;y<=Y+1;y++)for(const p of polPays(x,y))if(p.d>=t&&p.d<e)s+=p.amt;return s}
+function polFq(x){return (POLF.find(f=>f[0]===+x.f)||[])[1]||''}
+function polCard(x,sw){const n=polNext(x),l=polLv(x);
+ return `<button type="button" class="pc" data-id="${esc(x.id)}"><div class="pt"><b>${esc(x.name||'（未填保單名稱）')}</b>${x.type?`<span class="pty">${esc(x.type)}</span>`:''}${l?`<span class="lt ${LTN[l]}"></span>`:''}</div>
+<div class="pm">${esc([x.co,x.lock?(POLNO[x.id]?'No. '+POLNO[x.id]:'No. 🔒'):x.no&&'No. '+x.no,sw?x.who&&'被保人 '+x.who:'',x.payer&&x.payer!==x.who?'保費由 '+x.payer+' 付':''].filter(Boolean).join('・'))}</div>
+${x.it&&x.it.length>1?`<div class="pcov">含 ${x.it.length-1} 個附約</div>`:x.cov?`<div class="pcov">${esc(x.cov)}</div>`:''}
+<div class="pk">${n?`<span><em>下次繳費</em> ${fmt(n.d)}・${money(n.amt)} 元${polFq(x)?'（'+polFq(x)+'）':''}</span>`:`<span><em>保費</em> ${x.it?'已繳清':x.prem?esc(x.prem):'—'}</span>`}${x.end?`<span><em>到期</em> ${fmt(x.end)}</span>`:''}</div></button>`}
+function polAdv(){return `<div class="padv"><b>${esc(POLADV.co)} 顧問</b><span>${esc(POLADV.n)}</span><span>${POLADV.t.map(t=>`<a href="tel:${t}">${t.replace(/(\d{4})(\d{3})(\d{3})/,'$1-$2-$3')}</a>`).join('　')}</span></div>`}
+function polPpl(){const all=polAll(),seen=POLPPL.map(p=>p[0]);return [...seen,...[...new Set(all.map(x=>x.who||'未填被保人'))].filter(n=>!seen.includes(n))].filter(n=>all.some(x=>(x.who||'未填被保人')===n))}
+function polSum(its){return ''}
+function polList(){const all=polAll();
+ if(!all.length)return `<div class="pempty"><p style="font-size:40px;margin:0">📄</p><p><b>還沒有保單</b></p></div><button type="button" class="padd">＋ 新增一張保單</button>`;
+ const ppl=polPpl().map(n=>{const its=all.filter(x=>(x.payer||x.who||'未填被保人')===n),y=its.reduce((a,x)=>a+pol12(x),0),P=POLPPL.find(p=>p[0]===n),
+  nx=its.map(polNext).filter(Boolean).sort((a,b)=>a.d<b.d?-1:1)[0],l=Math.max(0,...its.map(polLv));
+  return `<a class="ppc" href="#policy-who-${encodeURIComponent(n)}"><b>${esc(n)}${P?`<small>${esc(P[2])}</small>`:''}${l?` <span class="lt ${LTN[l]}"></span>`:''}</b>${nx?`<span>下次繳費 ${fmt(nx.d)}・${money(nx.amt)} 元</span>`:''}</a>`}).join('');
+ const F=[['month','📅','逐月繳費','每個月要繳哪幾張、從哪個帳戶扣'],['future','📈','未來保費','往後每一年每個人要繳多少']];
+ return polSum(all)+`<div class="pppl">${ppl}</div><h3 class="pfh">全家一起看</h3><div class="pfam">${F.map(f=>`<a class="pfc" href="#policy-${f[0]}"><b>${f[1]} ${f[2]}</b><span>${f[3]}</span></a>`).join('')}</div><button type="button" class="padd">＋ 新增一張保單</button>`+polAdv()}
+/* 保單缺口：用規劃書保障總覽 對照 常見建議額度（實支實付雜費 30萬、重大傷病／癌症一次金 100萬、長照每月 5萬、意外實支 5萬以上） */
+const POLGAP={
+'吳炳旭':[[2,'重大傷病／重疾','重大疾病給付只有 5萬，常見建議是 100萬以上。'],[2,'癌症','只有住院相關給付，沒有罹癌一次金、化療／標靶給付。'],[2,'長照','沒有長照給付；失能只有失能關懷 4萬~10萬。'],[1,'實支實付','醫療雜項限額 10萬，常見建議 30萬以上；也沒有意外實支（傷害醫療）。'],[1,'意外','有意外住院日額，但沒有意外失能、意外骨折給付。'],[0,'住院日額','3,300~5,300 元／天，夠付一般病房差額。'],[0,'壽險','身故 648.48萬。'],[-1,'要注意','全意、全心是一年期附約，通常有續保年齡上限，請問顧問可以續保到幾歲。60 歲以後新投保保費高，也可能要體檢。']],
+'李明娟':[[2,'重大傷病／重疾','重大疾病給付只有 5萬，常見建議是 100萬以上。'],[2,'癌症','只有住院相關給付，沒有罹癌一次金、化療／標靶給付。'],[2,'長照','沒有長照給付；每月生活照護 1萬~2萬、意外失能都要意外造成才賠，生病造成的失能幾乎沒有。'],[1,'實支實付','醫療雜項限額 10萬，常見建議 30萬以上。'],[0,'意外','意外住院日額、骨折、脫臼、意外身故 441.15萬都有。'],[0,'住院日額','3,300~5,300 元／天。'],[-1,'要注意','GO安家保本定期保險 2029 年繳完、到期。全意、全心是一年期附約，請問顧問可以續保到幾歲。總覽的身故金額還包含已經拿掉的美元保單。']],
+'吳東霖':[[1,'重大傷病／重疾','重大疾病給付 25萬，常見建議是 100萬以上。'],[0,'癌症','2026 年新保 IN康愛防癌：2027/6/22 起重度癌症 100萬、初期或輕度 10萬、肺癌等胸腔特定癌症 200萬，加上原本的初次罹癌 10萬、化療放療給付，已經達到常見建議的 100萬。'],[2,'長照','沒有長照給付；失能有失能關懷 20萬~50萬和意外失能。'],[1,'實支實付','規劃書上醫療雜項限額 10萬，常見建議 30萬以上。2024 年另外保了好實在自負額住院附約：花費超過 10萬後再賠最多 10萬，和原本的 10萬接起來，雜費大約可以賠到 20萬，比之前好，但離 30萬還差一點。'],[0,'意外','意外住院日額 4,300~6,300、意外身故 539.76萬（2024 年意萬平安再加 1萬）。'],[1,'壽險','身故 417.76萬，其中 300萬是變額萬能壽險，會跟著投資績效變動。如果家裡靠他的收入，常見算法是「房貸＋車貸＋5~10 年收入」，可以對照看看。'],[-1,'要注意','新鍾情和康泰防癌附約 2026 年已經繳完，保障還在。創世紀變額萬能是投資型，保單價值會變動。IN康愛防癌是 20 年定期，2046 年到期後就沒有這筆癌症一次金；2027/6/21 前罹癌只賠所繳保費。']],
+'鄭惠日':[[2,'重大傷病／重疾','完全沒有重大疾病或重大傷病給付。'],[2,'癌症','只有癌症住院日額 2,000 元，沒有罹癌一次金。'],[2,'手術','只有門診手術 1,000 元，住院手術沒有給付。'],[1,'住院日額','2,000 元／天，偏低。'],[1,'壽險','一般身故 9.73萬（意外身故 209.73萬）。如果家裡有人靠她的收入，可以考慮補。'],[0,'實支實付','醫療雜項限額 20萬、傷害醫療 5萬。'],[0,'失能','失能關懷、失能生活扶助 24萬、每月照護 2萬~4萬都有（呵護久久）。'],[-1,'要注意','醫療主要靠一年期的實支附約，每年續保。']],
+'吳翊甄':[[1,'重大傷病／重疾','重大疾病暨特定傷病 10萬，偏低。'],[1,'癌症','初次罹癌 6萬，常見建議一次金再高一點；化療、放療、骨髓移植都有。'],[0,'住院、手術','住院日額 3,000~4,000、住院手術、重大手術都有。'],[0,'實支實付','醫療雜項限額 20萬、傷害醫療 3萬。'],[0,'意外','意外住院、骨折、脫臼都有。'],[0,'失能','有呵護久久：失能關懷、生活扶助、每月照護。'],[-1,'要注意','未滿 15 歲依法沒有身故給付，這是正常的。主約和防癌附約 2036 年繳完。']],
+'吳佩芯':[[1,'重大傷病','重大傷病 50萬，常見建議 100萬以上。'],[2,'失能','沒有失能給付（姊姊吳翊甄有呵護久久，她沒有）。'],[1,'癌症','初次罹癌 6萬，一次金偏低；化療、放療、骨髓移植都有。'],[0,'住院、手術','住院日額 3,000、門診和住院手術都有。'],[0,'實支實付','醫療雜項限額 20萬，加上門診手術、特定處置限額各 2萬、傷害醫療 6萬。'],[0,'意外','意外住院日額 5,000、骨折、脫臼都有。'],[-1,'要注意','珍愛寶貝傷害醫療附約到 2037 年（16 歲）就結束。未滿 15 歲依法沒有身故給付。']]};
+function polGap(n){const G=POLGAP[n];if(!G)return '';const T={2:['有缺口','g2'],1:['偏低','g1'],0:['還可以','g0'],'-1':['要注意','gn']};
+ return `<div class="pdet pgap"><h3>保單缺口</h3><p class="pgs">用規劃書的保障總覽，對照常見建議額度（實支實付雜費 30萬、重大傷病／癌症一次金 100萬、長照每月 5萬）。只是一般參考，不是理財建議；要補哪一項，請和顧問討論，也可以再找不賣保險的人幫忙看。</p>
+<ul>${[...G].sort((a,b)=>b[0]-a[0]).map(([l,a,t])=>`<li class="${T[l][1]}"><span class="gt">${T[l][0]}</span><b>${esc(a)}</b><span class="gx">${esc(t)}</span></li>`).join('')}</ul></div>`}
+function polPerson(n){const its=polAll().filter(x=>(x.who||'未填被保人')===n),P=POLPPL.find(p=>p[0]===n);
+ return `<h3 class="pname">${esc(n)}${P?` <small>${esc(P[2])}</small>`:''}</h3>${polSum(its)}<div class="pgrp"><h3>保單</h3>${its.map(x=>polCard(x,0)).join('')}</div>${(()=>{const o=polAll().filter(x=>x.payer===n&&x.who!==n);return o.length?`<div class="pgrp"><h3>幫家人付的保單</h3>${o.map(x=>polCard(x,1)).join('')}</div>`:''})()}${polGap(n)}${POLCOV[n]?polWho(n):''}`}
+function polMonth(){const Y=POL.yr,t=sToday(),all=polAll(),M=Array.from({length:12},()=>[]);
+ for(const x of all)for(const p of polPays(x,Y))M[+p.d.slice(5,7)-1].push({...p,x});
+ const tot=M.flat().reduce((a,p)=>a+p.amt,0);
+ return `<div class="pyr"><button type="button" class="pyb" data-d="-1" aria-label="前一年">◀</button><b>${Y} 年（民國 ${mg(Y)} 年）</b><button type="button" class="pyb" data-d="1" aria-label="下一年">▶</button></div>
+<div class="psum"><div><small>這一年合計</small><b>${money(tot)} 元</b></div></div>
+<div class="pmon">${M.map((ps,i)=>{const s=ps.reduce((a,p)=>a+p.amt,0),past=ymd(new Date(Y,i+1,0))<t;ps.sort((a,b)=>b.amt-a.amt);
+ return `<div class="pmo${past?' past':''}${s>20000?' big':''}"><h4>${i+1} 月<span>${s?money(s)+' 元':'—'}</span></h4>${ps.map(p=>`<a href="#policy-${esc(p.x.id)}"><span>${p.x.payer?esc(p.x.payer)+'付・':''}${esc(p.x.who||'')}・${esc(p.x.name||'')}<small>${fmt(p.d)}・${esc(p.x.acc||p.x.payby||'')}</small></span><b>${money(p.amt)}</b></a>`).join('')}</div>`}).join('')}</div>
+<p class="snote">金額照契約一覽表上每一項的繳費年期算：主約繳滿就不再列，一年期附約繼續列。實際金額以國泰寄來的繳費通知為準。</p>`}
+function polFuture(){const Y0=new Date().getFullYear(),all=polAll(),ppl=polPpl();let rows='',prev='';
+ for(let Y=Y0;Y<=2052;Y++){const v=ppl.map(n=>all.filter(x=>(x.payer||x.who||'未填被保人')===n).reduce((a,x)=>a+polYr(x,Y),0)),s=v.reduce((a,b)=>a+b,0),k=v.join(),hp=ppl.map(n=>all.filter(x=>x.payer===n&&x.who!==n).reduce((a,x)=>a+polYr(x,Y),0));
+  rows+=`<tr class="${k!==prev?'chg':''}"><th>${mg(Y)}<small>${Y}</small></th>${v.map((a,i)=>`<td>${a?money(a):'—'}${hp[i]?`<small class="phelp">含幫家人付 ${money(hp[i])}</small>`:''}</td>`).join('')}<td class="ptot">${money(s)}</td></tr>`;prev=k}
+ return `<p class="lead" style="margin:4px 0 10px">每一年每個人要付的保費（元）。有變動的那一年用粗體標出來。</p>${(()=>{const H=all.filter(x=>x.payer&&x.payer!==x.who);return H.length?`<p class="pnote">💡 ${H.map(x=>`${esc(x.payer)}那一欄含幫家人付的保費：${esc(x.who)}的${esc(x.name)}${+x.f===1?'，每月 '+money(x.it.reduce((a,i)=>a+i[3],0))+' 元（一年 '+money(x.it.reduce((a,i)=>a+i[3],0)*12)+' 元）':''}`).join('；')}。</p>`:''})()}<p class="pswipe">← 表格可以左右滑，看其他人和合計 →</p><div class="pfut"><table><thead><tr><th>民國</th>${ppl.map(n=>`<th>${esc(n)}</th>`).join('')}<th>合計</th></tr></thead><tbody>${rows}</tbody></table></div>
+<p class="snote">規劃書的願景表沒有算創世紀變額萬能壽險，這裡有算進去。</p>`}
+function polWho(n){const P=POLPPL.find(p=>p[0]===n),C=POLCOV[n]||[];
+ return `<div class="pdet"><h3>保障總覽</h3><p class="pgs">當年度保障總覽（規劃書 2023/11 製表），只列有給付的項目。</p>
+${POLCOVNOTE[n]?`<p class="pnote">${esc(POLCOVNOTE[n])}</p>`:''}<div class="pcovg">${C.map(([c,r])=>`<div class="pcv"><h4>${esc(c)}</h4><table>${r.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</table></div>`).join('')}</div></div>`}
+function polDet(x){const n=polNext(x),tel=x.agt?String(x.agt).replace(/[^\d+]/g,''):'';
+ const R=[['被保人',esc(x.who||'')],['保險公司',esc(x.co||'')],['保單號碼',x.lock&&!POLNO[x.id]?`<form class="punl" data-w="${esc(x.who)}"><span>🔒 輸入${esc(x.who)}的生日（月日 4 碼）</span><input type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="生日月日 4 碼"><button type="submit">解鎖</button><em class="pmsg"></em></form>`:esc(polNo(x))],['險種',esc(x.type||'')],['要保人',esc(x.own||'')],['受益人',esc(x.ben||'')],['職業類別',esc(x.job||'')],
+  ['生效日',x.st?fmt(x.st)+'（民國 '+mg(+x.st.slice(0,4))+x.st.slice(4).replace(/-/g,'/')+'）':x.start?fmt(x.start):''],
+  ['保費',x.it?'':x.prem?esc(x.prem)+(polFq(x)?'（'+polFq(x)+'）':''):''],['繳別',x.it?polFq(x):''],['繳費帳戶',esc(x.acc||x.payby||'')],['下次繳費',n?fmt(n.d)+'・'+money(n.amt)+' 元（還有 '+diffD(n.d)+' 天）':x.it?'已繳清':''],['繳費年期',esc(x.yrs||'')],
+  ['到期日',x.end?fmt(x.end):''],['保障內容',esc(x.cov||'')],
+  ['業務員',esc(x.agn||'')+(x.agt?' '+String(x.agt).split(/[、,，\/]/).map(a=>a.trim()).filter(Boolean).map(a=>`<a href="tel:${esc(a.replace(/[^\d+]/g,''))}">${esc(a)}</a>`).join('　'):'')],['理賠電話',x.cl?`<a href="tel:${esc(String(x.cl).replace(/[^\d+]/g,''))}">${esc(x.cl)}</a>`:''],['備註',esc(x.note||'')]].filter(r=>r[1]);
+ let it='',ch='';
+ if(x.it){it=`<h4 class="ph4">主約與附約</h4><div class="pfut"><table class="pit"><thead><tr><th>名稱</th><th>繳費年期</th><th>保額</th><th>年繳保費</th></tr></thead><tbody>${x.it.map((i,k)=>`<tr${k?'':' class="pmain"'}><td>${k?'':'● '}${esc(i[0])}</td><td>${i[1]===1?'一年期（續保）':i[1]+' 年'}${i[1]>1?`<small>繳到 ${+x.st.slice(0,4)+i[1]-1}</small>`:''}</td><td>${esc(i[2]||'—')}</td><td>${!i[3]&&i[1]===1?'待確認':+x.f===1?money(i[3])+' / 月':money(i[3])}</td></tr>`).join('')}</tbody></table></div>`;
+  const Y0=new Date().getFullYear();let last=null,L=[];for(let Y=Y0;Y<=2052;Y++){const v=polYr(x,Y);if(v!==last){L.push([Y,v]);last=v}}
+  ch=`<h4 class="ph4">往後每年保費</h4><ul class="pchg">${L.map(([Y,v])=>`<li><b>${Y} 年（民國 ${mg(Y)}）${Y===Y0?'':'起'}</b>　${v?money(v)+' 元／年':'不用再繳'}</li>`).join('')}</ul>`}
+ return `<div class="pdet"><h3>${esc(x.name||'（未填保單名稱）')}</h3><table>${R.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table>${it}${ch}
+<div class="pbtns"><button type="button" class="pedit" data-id="${esc(x.id)}">修改</button><button type="button" class="pdel" data-id="${esc(x.id)}">刪除</button></div></div>`}
+function polForm(x){x=x||{};const v=k=>esc(x[k]||''),i=(k,l,t)=>`<label>${l}<input name="${k}" type="${t||'text'}" value="${v(k)}"></label>`;
+ return `<form class="pform" id="polf" data-id="${esc(x.id||'')}">
+<fieldset><legend>基本資料</legend>
+${i('name','保單名稱')}<div class="r2">${i('co','保險公司')}<label>險種<select name="type"><option value=""></option>${POLT.map(t=>`<option${x.type===t?' selected':''}>${t}</option>`).join('')}</select></label></div>
+${x.lock?'':i('no','保單號碼')}<div class="r2">${i('own','要保人')}${i('who','被保人')}</div><label>受益人<textarea name="ben" style="min-height:60px">${v('ben')}</textarea></label></fieldset>
+${x.it?`<fieldset><legend>保費</legend><p class="pgs">這張的保費照主約、附約的繳費年期自動算，不用填。</p>${i('acc','繳費帳戶')}</fieldset>`:`<fieldset><legend>保費</legend>
+<div class="r2">${i('prem','每期保費（元）')}<label>繳別<select name="f">${POLF.map(f=>`<option value="${f[0]}"${String(x.f??12)===String(f[0])?' selected':''}>${f[1]}</option>`).join('')}</select></label></div>
+<div class="r2">${i('pay','繳費日（任一期）','date')}${i('yrs','繳費年期（例：20 年）')}</div>${i('payby','繳費方式（例：信用卡、轉帳）')}</fieldset>`}
+<fieldset><legend>保障</legend>
+<div class="r2">${x.it?'':i('start','生效日','date')}${i('end','到期日','date')}</div>
+<label>保障內容<textarea name="cov" placeholder="例：住院日額 2,000、手術 …">${v('cov')}</textarea></label></fieldset>
+<fieldset><legend>聯絡</legend>
+<div class="r2">${i('agn','業務員')}${i('agt','業務員電話','tel')}</div>${i('cl','理賠／客服電話','tel')}
+<label>備註<textarea name="note" style="min-height:60px">${v('note')}</textarea></label></fieldset>
+<p class="pmsg" id="polmsg"></p>
+<div class="pbtns"><button type="submit" class="pok">儲存</button><button type="button" class="pcancel">取消</button></div></form>`}
+function polRender(){polLt();const v=el('v-pol');if(!v||v.hidden)return;const h=location.hash.slice(1),all=polAll();
+ let back='#policy',bt='回保單整理';const pid=h.startsWith('policy-edit-')?h.slice(12):h.slice(7),px=all.find(x=>x.id===pid);
+ if(h==='policy'){back='#top';bt='回可愛的家'}else if(px&&!h.startsWith('policy-edit-')){back='#policy-who-'+encodeURIComponent(px.who||'未填被保人');bt='回'+(px.who||'被保人')}else if(px){back='#policy-'+px.id;bt='回這張保單'}
+ const hd=`<div class="pwrap"><a class="back" href="${back}">‹ ${esc(bt)}</a><h2>保單整理</h2>`;let body;
+ if(h==='policy-new')body=polForm();
+ else if(h.startsWith('policy-who-'))body=polPerson(decodeURIComponent(h.slice(11)));
+ else if(h==='policy-month')body=`<h3 class="pname">📅 逐月繳費</h3>`+polMonth();
+ else if(h==='policy-future')body=`<h3 class="pname">📈 未來保費</h3>`+polFuture();
+ else if(h.startsWith('policy-edit-'))body=px?polForm(px):'<p>找不到這張保單。</p>';
+ else if(h.startsWith('policy-'))body=px?polDet(px):'<p>找不到這張保單。</p>';
+ else body=`<p class="lead">家裡每個人的保單：保什麼、多少錢、什麼時候繳。點名字進去看。</p>${polList()}`;
+ v.innerHTML=hd+body+'</div>'}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#v-pol'))return;
+ const yb=t.closest('.pyb');if(yb){POL.yr+=+yb.dataset.d;polRender();return}
+ if(t.closest('.padd')){location.hash='policy-new';return}
+ const pc=t.closest('.pc');if(pc){location.hash='policy-'+pc.dataset.id;return}
+ const ed=t.closest('.pedit');if(ed){location.hash='policy-edit-'+ed.dataset.id;return}
+ const dl=t.closest('.pdel');if(dl){const id=dl.dataset.id,x=polAll().find(x=>x.id===id);if(!x||!confirm('刪除「'+(x.name||'這張保單')+'」？'))return;
+  POL.items=POL.items.filter(o=>o.id!==id);if(POLDEFID.has(id))POL.items.push({id,hide:1});
+  history.replaceState(null,'','#policy');polSave();return}
+ if(t.closest('.pcancel')){history.back();return}});
+document.addEventListener('submit',async e=>{const f=e.target;if(!f.classList||!f.classList.contains('punl'))return;e.preventDefault();const m=f.querySelector('.pmsg'),b=f.querySelector('button');b.disabled=true;m.textContent='';
+ const ok=await polUnlock(f.dataset.w,f.querySelector('input').value);b.disabled=false;if(ok)polRender();else{m.textContent='生日不對，再試一次。';f.querySelector('input').select()}});
+document.addEventListener('submit',e=>{const f=e.target;if(f.id!=='polf')return;e.preventDefault();
+ const id=f.dataset.id||'p'+Date.now().toString(36),baked=POLDEFID.has(id),x={id};
+ for(const [k,v] of new FormData(f)){const s=String(v).trim();if(s!==''||baked)x[k]=s}
+ if(!baked){x.f=+(x.f??12)}else delete x.f;
+ if(!x.name&&!x.co){el('polmsg').textContent='至少填保單名稱或保險公司。';return}
+ POL.items=POL.items.filter(o=>o.id!==id);POL.items.push(x);
+ history.replaceState(null,'','#policy-'+id);polSave();window.scrollTo(0,0)});
+
+function route(){if(typeof TL!=='undefined'&&TL.on&&location.hash!=='#timer'){history.replaceState(null,'','#timer');return}const h=location.hash.slice(1);let on=h==='cabinet'||h==='home'?'home':'top';if(h==='supplies'||h.startsWith('supplies-')){on='sup';SUP.cat=h.slice(9)}if(h==='calendar'){on='cal'}if(h==='timer'){on='tmr'}if(h==='kit'){on='kit'}if(h==='policy'||h.startsWith('policy-')){on='pol'}if(h==='cream'||h.startsWith('cream-')){on='cream';window.creamRoute&&creamRoute(h==='cream'?'':h.slice(6))}if(h==='cards'){on='cards';el('v-cards').innerHTML=cardsTop()}else if(h.startsWith('cards-')){const c=CARDS.find(c=>'cards-'+c.id===h);if(c){on='cards';el('v-cards').innerHTML=cardsCat(c)}}closeLb();
  for(const k in S){const s=S[k];
   if(h===k){on='sec';el('v-sec').innerHTML=secView(s)}
   else if(h===k+'-home'&&s.home.length&&!s.noMine){on='cat';el('v-cat').innerHTML=homeView(s)}
@@ -1307,8 +1554,8 @@ function route(){if(typeof TL!=='undefined'&&TL.on&&location.hash!=='#timer'){hi
   else if(h===k+'-compare'&&s.fam){on='cat';el('v-cat').innerHTML=cmpView(s)}
   else if(h===k+'-itch'){on='cat';el('v-cat').innerHTML=itchView(s)}
   else if(h.startsWith(s.p+'-')&&s.byId[h.slice(2)]){on='cat';el('v-cat').innerHTML=catView(s,s.byId[h.slice(2)])}}
- for(const k in V)el(V[k]).hidden=k!==on;if(on==='sup'){supRender();supInit()}if(on==='cal'){calRender();calInit()}if(on==='tmr')tmRender();if(on==='kit')kitRender();window.scrollTo(0,0)}
-addEventListener('hashchange',route);route();kitLt();setTimeout(supInit,0);
+ for(const k in V)el(V[k]).hidden=k!==on;if(on==='sup'){supRender();supInit()}if(on==='cal'){calRender();calInit()}if(on==='tmr')tmRender();if(on==='kit')kitRender();if(on==='pol'){polRender();polInit()}window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();kitLt();setTimeout(supInit,0);setTimeout(polInit,0);
 }
 </script>
 </body>
