@@ -241,7 +241,7 @@ table.hl td{text-align:left;font-weight:400}
 .bc.noimg{grid-template-columns:minmax(0,300px) minmax(0,1fr)}.bc.noimg .bcph{display:flex}
 @media(max-width:600px){.bc{grid-template-columns:minmax(0,1fr)}}
 .dr.d10{--k:#6b4fa0}
-.dr.d11{--k:#1f7a6d}#loanlt[hidden]{display:none}
+.dr.d11{--k:#1f7a6d}.hgrp{margin:30px 0 -12px;font-size:20px;display:flex;align-items:center;gap:10px}.hgrp::after{content:"";flex:1;height:2px;background:currentColor;opacity:.15}#loanlt[hidden]{display:none}
 #v-loan{--lk:#1f7a6d}
 .lnc{background:#fff;color:#222;border-radius:18px;padding:16px 18px;margin:12px 0;box-shadow:0 2px 0 rgba(0,0,0,.06)}
 .lnc h3{margin:0 0 8px;font-size:19px;color:#155a50}
@@ -268,6 +268,13 @@ table.hl td{text-align:left;font-weight:400}
 .lnnow{margin:6px 0 0;font-size:15px}.lnnow .up{color:#c8324b}.lnnow .dn{color:#1f7a3d}#lnreset{font:inherit;font-size:13px;font-weight:700;border:1px solid #bcd6d0;background:#fff;color:#155a50;border-radius:999px;padding:2px 10px;margin-left:4px;cursor:pointer}
 .lnamts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 2px}.lnamt{font:inherit;font-weight:800;border:2px solid #d6e6e2;background:#fff;color:#155a50;border-radius:999px;padding:5px 14px;cursor:pointer}.lnbig{font-size:18px}.lnbig b{font-size:24px;color:#155a50}.lnalt{margin:8px 0 4px;padding-top:8px;border-top:1px dashed #bcd6d0}
 .lncmp{width:100%;border-collapse:collapse;font-size:15px;margin-bottom:6px}.lncmp th,.lncmp td{padding:8px 6px;border-bottom:1px solid #d6e6e2;text-align:center;vertical-align:top}.lncmp tbody th{text-align:left;color:#555;white-space:nowrap}.lncmp thead th{color:#155a50;font-size:16px}.lncmp td b{font-size:17px}.lncmp td small{display:block;font-size:12px;color:#777}#v-loan .lncmp thead th{background:#e0f2ee!important;color:#155a50!important}
+.dr.d12{--k:#2a7fb0}
+#v-lcalc{--lk:#2a7fb0}
+.lcin label{display:block;font-weight:700;margin:0 0 12px}.lcin input{display:block;font:inherit;font-size:18px;width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid #bcd3e2;border-radius:10px;margin-top:4px;background:#fff!important;color:#222!important}
+.lcyrs{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.lcyr{font:inherit;font-weight:800;border:2px solid #cfe0ec;background:#fff;color:#1d5f86;border-radius:999px;padding:5px 14px;cursor:pointer}.lcyr.on{border-color:#2a7fb0;background:#e6f1f8}
+#v-lcalc .lnc h3{color:#1d5f86}#v-lcalc table,#v-lcalc th,#v-lcalc td{background:transparent!important;color:#222!important;border-color:#d6e3ec!important}#v-lcalc .lncmp thead th{background:#e6f1f8!important;color:#1d5f86!important}#v-lcalc .lncmp tbody th{color:#555!important}
+.lnlink{display:flex;flex-direction:column;gap:4px;text-decoration:none;border-left:8px solid #2a7fb0}.lnlink b{font-size:18px;color:#1d5f86}.lnlink span{font-size:14px;color:#555}#v-loan .lnlink b{color:#1d5f86!important}#v-loan .lnlink span{color:#555!important}
+.lnmine{border-left-color:#1f7a6d!important}#v-lcalc .lnmine b{color:#155a50!important;font-size:20px}#v-lcalc .lnmine span{color:#555!important}.lch{margin:18px 0 0;font-size:20px}
 .lnlock label{display:block;font-weight:700;margin:6px 0 10px}.lnlock input{display:block;font:inherit;font-size:20px;letter-spacing:.2em;width:100%;max-width:14em;box-sizing:border-box;padding:9px 10px;border:1px solid #bcd6d0;border-radius:10px;margin-top:6px;background:#fff;color:#222}.lnlock button{font:inherit;font-weight:800;font-size:17px;border:0;background:var(--lk);color:#fff;border-radius:12px;padding:10px 22px;cursor:pointer}
 .pwrap{--pk:#6b4fa0}
 .ptabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 12px}.ptab{font:inherit;font-weight:800;font-size:16px;border:2px solid var(--pk);background:#fff;color:var(--pk);border-radius:14px;padding:10px 6px;cursor:pointer}.ptab.on{background:var(--pk);color:#fff}
@@ -314,6 +321,7 @@ table.hl td{text-align:left;font-weight:400}
 <section class="view" id="v-top">
 <h1>可愛的家</h1>
 <p class="lead">家裡的大小事都整理在這裡，點一張卡片進去。</p>
+<h3 class="hgrp">每天用</h3>
 <div class="home">
 <a class="dr d7" href="#calendar">
 <div class="art"><svg viewBox="0 0 220 160" aria-hidden="true">
@@ -337,6 +345,9 @@ table.hl td{text-align:left;font-weight:400}
 </svg></div>
 <div class="tx"><b>專注計時器</b><span>番茄鐘：專注 25 分鐘、休息 5 分鐘，時間到會響鈴提醒。</span></div>
 </a>
+</div>
+<h3 class="hgrp">家裡東西</h3>
+<div class="home">
 <a class="dr d4" href="#cabinet">
 <div class="art"><svg viewBox="0 0 220 160" aria-hidden="true">
 <ellipse cx="110" cy="148" rx="92" ry="8" fill="#000" opacity=".15"/>
@@ -347,7 +358,7 @@ table.hl td{text-align:left;font-weight:400}
 <rect x="100" y="79" width="20" height="6" rx="3" fill="#c8324b"/><rect x="100" y="117" width="20" height="6" rx="3" fill="#c8324b"/>
 <rect x="101" y="18" width="18" height="18" rx="3" fill="#c8324b"/><rect x="107" y="12" width="6" height="30" rx="2" fill="#c8324b" transform="rotate(90 110 27)"/><rect x="107" y="12" width="6" height="30" rx="2" fill="#c8324b"/>
 </svg></div>
-<div class="tx"><b>家裡藥箱</b><span>藥膏、過敏藥、胃藥：家裡有哪些、怎麼分、該用哪一種。</span></div>
+<div class="tx"><b>藥箱</b><span>藥膏、過敏藥、胃藥：家裡有哪些、怎麼分、該用哪一種。</span></div>
 </a>
 <a class="dr d5" href="#cards">
 <div class="art"><svg viewBox="0 0 220 160" aria-hidden="true">
@@ -357,7 +368,7 @@ table.hl td{text-align:left;font-weight:400}
 <circle cx="78" cy="76" r="12" fill="#cfd9e0"/><rect x="98" y="68" width="56" height="7" rx="3.5" fill="#2b4a52"/><rect x="98" y="80" width="40" height="5" rx="2.5" fill="#9fb3bb"/>
 <rect x="66" y="100" width="90" height="4" rx="2" fill="#cfd9e0"/><rect x="66" y="108" width="70" height="4" rx="2" fill="#cfd9e0"/></g>
 </svg></div>
-<div class="tx"><b>名片夾</b><span>家裡用得到的名片：醫生、藥局、水電、店家，一次找到。</span></div>
+<div class="tx"><b>名片</b><span>家裡用得到的名片：醫生、藥局、水電、店家，一次找到。</span></div>
 </a>
 <a class="dr d6" href="#supplies">
 <div class="art"><svg viewBox="0 0 220 160" aria-hidden="true">
@@ -380,8 +391,11 @@ table.hl td{text-align:left;font-weight:400}
 <rect x="70" y="96" width="80" height="34" rx="8" fill="#fbeae6"/>
 <rect x="102" y="84" width="16" height="44" rx="3" fill="#d23a24"/><rect x="88" y="98" width="44" height="16" rx="3" fill="#d23a24"/>
 </svg></div>
-<div class="tx"><b>緊急救難包 <span class="lt" id="kitlt" hidden></span></b><span>避難包裡該有什麼：一樣一樣打勾，看還缺哪些、哪些快過期。</span></div>
+<div class="tx"><b>避難包 <span class="lt" id="kitlt" hidden></span></b><span>避難包裡該有什麼：一樣一樣打勾，看還缺哪些、哪些快過期。</span></div>
 </a>
+</div>
+<h3 class="hgrp">保障</h3>
+<div class="home">
 <a class="dr d10" href="#policy">
 <div class="art"><svg viewBox="0 0 220 160" aria-hidden="true">
 <ellipse cx="110" cy="148" rx="92" ry="8" fill="#000" opacity=".15"/>
@@ -394,7 +408,7 @@ table.hl td{text-align:left;font-weight:400}
 </svg></div>
 <div class="tx"><b>保單整理 <span class="lt" id="pollt" hidden></span></b><span>家裡每張保單：保什麼、誰的、保費多少、什麼時候繳。</span></div>
 </a>
-<a class="dr d11" href="#loan">
+<a class="dr d11" href="#loancalc">
 <div class="art"><svg viewBox="0 0 220 160" aria-hidden="true">
 <ellipse cx="110" cy="148" rx="92" ry="8" fill="#000" opacity=".15"/>
 <path d="M50 82L110 34l60 48" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
@@ -403,14 +417,14 @@ table.hl td{text-align:left;font-weight:400}
 <rect x="72" y="90" width="18" height="16" rx="3" fill="#cfe6e0"/><rect x="130" y="90" width="18" height="16" rx="3" fill="#cfe6e0"/>
 <circle cx="160" cy="118" r="24" fill="#e7b416" stroke="#fff" stroke-width="4"/><text x="160" y="127" text-anchor="middle" font-size="26" font-weight="800" fill="#fff" font-family="sans-serif">$</text>
 </svg></div>
-<div class="tx"><b>房貸 <span class="lt" id="loanlt" hidden></span></b><span>還了多少、這期繳多少、還要繳幾年，每個月自動跳下一期。</span></div>
+<div class="tx"><b>房貸 <span class="lt" id="loanlt" hidden></span></b><span>房貸試算：算月付和總利息。我的房貸：還了多少、下一期繳多少（要密碼）。</span></div>
 </a>
 </div>
 </section>
 
 <section class="view" id="v-home" hidden>
 <a class="back" href="#top">‹ 回可愛的家</a>
-<h2 style="font-size:clamp(30px,6vw,46px);margin:0 0 10px">家裡藥箱</h2>
+<h2 style="font-size:clamp(30px,6vw,46px);margin:0 0 10px">藥箱</h2>
 <p class="lead">家裡常備的藥分成三個抽屜。點一個進去看分類、用途和什麼情況適合用。</p>
 <div class="home">
 <a class="dr d1" href="#cream">
@@ -462,6 +476,7 @@ table.hl td{text-align:left;font-weight:400}
 <section class="view" id="v-kit" hidden></section>
 <section class="view" id="v-pol" hidden></section>
 <section class="view" id="v-loan" hidden></section>
+<section class="view" id="v-lcalc" hidden></section>
 <section class="view" id="v-sec" hidden></section>
 <section class="view" id="v-cat" hidden></section>
 <section class="view" id="v-pick" hidden>
@@ -610,7 +625,7 @@ a,button,.chip,.slot{touch-action:manipulation;-webkit-tap-highlight-color:rgba(
 </style><div class="cr">
 <div class="wrap">
 <header id="home">
-<a class="back" href="#cabinet">‹ 回家裡藥箱</a>
+<a class="back" href="#cabinet">‹ 回藥箱</a>
 <h1>家裡的藥膏，分成五類</h1>
 <p class="lead">家裡一共有 11 種藥膏，依照成分分成五類。點一個分類進去，每條都有標記適合什麼狀況（✓ 適合、△ 小心用、✕ 不要用），也有照片、用途和怎麼擦。</p>
 <div class="drawer">
@@ -963,9 +978,9 @@ function vcard(x){const [k,org,sub,band]=x.vc;const bd=band||k;
 return `<div class="vc" style="--k:${k};--bd:${bd}"><div class="vct"><b>${org}</b><span>${sub}</span></div>
 <div class="vcp">${x.who?`<b>${x.who}</b><span>${x.role}</span>`:`<span>${x.role}</span>`}</div>
 <div class="vcb">${x.tel.map(([l,n])=>`<span>${l}　${n}</span>`).join('')}${x.line?`<span>LINE　${x.line}</span>`:''}<span>${x.addr}</span></div></div>`}
-function cardsTop(){return `<a class="back" href="#top">‹ 回可愛的家</a><h2>名片夾</h2><p class="lead">點分類看名片；電話直接點就能打，地址點了會開地圖。</p>
+function cardsTop(){return `<a class="back" href="#top">‹ 回可愛的家</a><h2>名片</h2><p class="lead">點分類看名片；電話直接點就能打，地址點了會開地圖。</p>
 <div class="drawer">${CARDS.map(c=>`<a class="slot" style="--k:${c.k}" href="#cards-${c.id}"><b>${c.n}</b><span>${c.it.map(x=>x.n).join('、')}</span></a>`).join('')}</div>`}
-function cardsCat(c){return `<a class="back" href="#cards">‹ 回名片夾</a><h2>${c.n}</h2>
+function cardsCat(c){return `<a class="back" href="#cards">‹ 回名片</a><h2>${c.n}</h2>
 ${c.it.map(x=>`<article class="bc${x.img.length?'':' noimg'}"><div class="bci"><h3>${x.n}</h3><p class="who">${x.who?`<b>${x.who}</b>　`:''}${x.role}</p>
 <div class="tels">${x.tel.map(telA).join('')}</div>
 <dl>${x.done?`<dt>上次清洗</dt><dd><b>${x.done}</b></dd>`:''}${x.line?`<dt>LINE ID</dt><dd>${x.line}</dd>`:''}${x.addr?`<dt>地址</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.addr)}" target="_blank" rel="noopener">${x.addr}</a></dd>`:''}${(x.addrs||[]).map(([l,a])=>`<dt>${l}</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}" target="_blank" rel="noopener">${a}</a></dd>`).join('')}</dl>
@@ -1262,11 +1277,11 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest
  const us=t.closest('.tuser');if(us){if(TM.run&&!confirm('現在正在計時，要換成 '+us.dataset.u+' 嗎？'))return;TM.user=us.dataset.u;try{localStorage.setItem('tmUser',TM.user)}catch(e){}tmLoad();tmSetMode('focus')}});
 document.addEventListener('change',e=>{const t=e.target;if(t.classList&&t.classList.contains('tbtx')){const s=t.value.trim(),i=+t.dataset.i;if(s){CHEER[i]=s}else{CHEER.splice(i,1)}cheerSave();tmBankPaint();return}if(t.id==='tmsn'){const n=Math.max(1,Math.min(50,Math.round(+t.value||5)));try{localStorage.setItem('tmStampN',String(n))}catch(e){}tmRender();return}if(t.id==='tmbelld'){TM.bellD=t.checked;try{localStorage.setItem('tmBellD',t.checked?'1':'0')}catch(e){}return}if(t.id==='tmbell'){TM.bell=t.checked;try{localStorage.setItem('tmBell',t.checked?'1':'0')}catch(e){}return}if(t.id==='tmch'){TM.cheer=t.checked;try{localStorage.setItem('tmCheer',t.checked?'1':'0')}catch(e){}if(t.checked)tmSay(TM.user+'，我會陪你一起加油！');return}if(!t.classList||!t.classList.contains('tlen'))return;const v=Math.max(1,Math.min(+t.max,Math.round(+t.value||1)));TM.len[t.dataset.m]=v;try{localStorage.setItem('tmLen_'+TM.user,JSON.stringify(TM.len))}catch(e){}if(!TM.run)tmSetMode(TM.mode)});
 tmLoad();TM.left=TM.len.focus*60;
-const V={loan:'v-loan',cream:'v-cream',kit:'v-kit',pol:'v-pol',top:'v-top',sup:'v-sup',cal:'v-cal',tmr:'v-tmr',cards:'v-cards',home:'v-home',sec:'v-sec',cat:'v-cat',pick:'v-pick'};
+const V={lcalc:'v-lcalc',loan:'v-loan',cream:'v-cream',kit:'v-kit',pol:'v-pol',top:'v-top',sup:'v-sup',cal:'v-cal',tmr:'v-tmr',cards:'v-cards',home:'v-home',sec:'v-sec',cat:'v-cat',pick:'v-pick'};
 const el=id=>document.getElementById(id);
 function secView(s){
  const mine=s.home.length&&!s.noMine?`<a class="slot mine" href="#${s.id}-home"><b>家裡現有的${s.name}</b><span>${s.home.map(([,x])=>x.home.t).join('、')}</span><span class="mini">${s.home.filter(([,x])=>x.home.img).map(([,x])=>`<img src="${IMG[x.home.img]}" alt="">`).join('')}</span><span class="go">${s.home.length} 種 ›</span></a>`:'';
- return `<a class="back" href="#cabinet">‹ 回家裡藥箱</a><h2>${s.title}</h2><p class="lead">${s.lead}</p>
+ return `<a class="back" href="#cabinet">‹ 回藥箱</a><h2>${s.title}</h2><p class="lead">${s.lead}</p>
 <div class="drawer">${mine}${s.C.map((c,i)=>`<a class="slot" style="${vars(c)}" href="#${s.p}-${c.id}"><b>${i+1}．${c.n}</b><span>${c.s}</span>${c.it.some(x=>x.home&&x.home.img)?`<span class="mini">${c.it.filter(x=>x.home&&x.home.img).map(x=>`<img src="${IMG[x.home.img]}" alt="">`).join('')}</span>`:''}<span class="go">${c.it.length} 種 ›</span></a>`).join('')}
 ${s.fam?`<a class="slot" style="--k:#0f5e4a" href="#${s.id}-compare"><b>同一家族比較表</b><span>${s.fam.map(f=>f.t).join('、')}</span><span class="go">看表格 ›</span></a>`:''}${s.home.some(([,x])=>x.it2)?`<a class="slot" style="--k:#7a3fb0" href="#${s.id}-itch"><b>${s.strSlot?s.strSlot[0]:'止癢效果強弱'}</b><span>${s.strSlot?s.strSlot[1]:'家裡的過敏藥從止癢最強排到最弱'}</span><span class="go">看排行 ›</span></a>`:''}<a class="slot pick" href="#${s.id}-pick"><b>該吃哪一種？</b><span>點選症狀和要注意的情況，馬上列出適合的藥</span><span class="go">開始選 ›</span></a></div>
 ${s.noMine&&s.homeNote?`<div class="notes" style="--kt:var(--ink)"><h4>家裡這 ${s.home.length} 種一起看</h4><ul>${s.homeNote.map(n=>`<li>${n}</li>`).join('')}</ul></div>`:''}
@@ -1378,9 +1393,9 @@ function kitPrintHtml(){const d=kitLoad(),m=(d.meet||[]).filter(Boolean),pp=(d.p
 <h2>政府重要緊急專線</h2><p>${KITTEL.map(([n,l])=>`${l} <b>${n}</b>`).join('　')}</p><p>專線癱瘓時，請到附近派出所、村里辦公室取得正確訊息。</p>`}
 function kitImg(f){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);let u=c.toDataURL('image/jpeg',.75);try{localStorage.setItem('kitMap',u)}catch(e){try{u=c.toDataURL('image/jpeg',.5);localStorage.setItem('kitMap',u)}catch(e2){alert('圖片太大存不下，請換一張小一點的截圖。');return}}kitRender()};im.src=r.result};r.readAsDataURL(f)}
 function kitRender(){const v=el('v-kit'),d=kitLoad();const tabs=`<div class="ktabs"><button type="button" class="ktab${KIT.tab==='sos'?' on':''}" data-g="sos">📞 緊急聯絡<small>專線・會合點</small></button>${['home','bag'].map(g=>{const n=KITG.find(x=>x[0]===g)[1],a=kitItems(g),h=a.filter(i=>(d.it[i.id]||{}).has).length;return `<button type="button" class="ktab${KIT.tab===g?' on':''}" data-g="${g}">${n}<small>${h} / ${a.length}</small></button>`}).join('')}</div>`;
- if(KIT.tab==='sos'){v.innerHTML=`<a class="back" href="#top">‹ 回可愛的家</a><h2>緊急救難包</h2>${tabs}${kitTels()}${kitMeet()}`;return}
+ if(KIT.tab==='sos'){v.innerHTML=`<a class="back" href="#top">‹ 回可愛的家</a><h2>避難包</h2>${tabs}${kitTels()}${kitMeet()}`;return}
  const all=kitItems(KIT.tab),G=KITG.find(g=>g[0]===KIT.tab),has=all.filter(i=>(d.it[i.id]||{}).has).length,miss=all.length-has,pct=all.length?Math.round(has/all.length*100):0,cl=kitChkLv();
- v.innerHTML=`<a class="back" href="#top">‹ 回可愛的家</a><h2>緊急救難包</h2>
+ v.innerHTML=`<a class="back" href="#top">‹ 回可愛的家</a><h2>避難包</h2>
 ${tabs}
 <p class="lead">${G[2]} 點一下打勾表示已經準備好。</p>
 <div class="kbar"><div class="ksum"><b>已準備 ${has} / ${all.length}</b><span>${miss?`還缺 ${miss} 樣`:'全部準備好了 👍'}</span></div><div class="kprog"><i style="width:${pct}%"></i></div>
@@ -1625,7 +1640,7 @@ function loanView(){const {S,paid,bal,rest,next,t}=lnNow(),L=LOANDEF,pct=Math.fl
 <div class="lnsplit"><i class="p" style="width:${next.pr/next.pay*100}%">本金</i><i class="n" style="width:${next.it/next.pay*100}%">利息</i></div><div class="lnlg"><span>本金 ${money(next.pr)}</span><span class="n">利息 ${money(next.it)}</span></div></div>`:`<div class="lnc lnnext"><h3>已經全部還清了 🎉</h3></div>`;
  const Y={};for(const x of rest){const y=x.d.getFullYear();(Y[y]=Y[y]||{y,c:0,pr:0,it:0,bal:0});Y[y].c++;Y[y].pr+=x.pr;Y[y].it+=x.it;Y[y].bal=x.bal}
  const cy=t.getFullYear();
- return `<a class="back" href="#top">‹ 回可愛的家</a><h2>房貸</h2>
+ return `<a class="back" href="#loancalc">‹ 回房貸</a><h2>我的房貸</h2>
 <div class="lnc"><div class="lnhd"><b>我的貸款</b><span class="lntag">${esc(L.type)}</span></div><div class="lnname">${esc(L.name)}</div>
 <div class="lnbal"><span>貸款餘額</span><b>${money(bal)} 元</b></div><div class="lnbar"><i style="width:${pct}%"></i></div>
 <div class="lnpr"><span>已繳 ${paid}/${L.n} 期</span><em>已還款 ${pct}%</em></div></div>
@@ -1673,7 +1688,7 @@ function lnFormHtml(){const {S,paid,bal}=lnNow();return `<div class="lnc lnform"
 <label>利率（%）<input id="lnfr" type="number" step="0.001" inputmode="decimal" value="${S.rate}"></label>
 <div class="lnbtns"><button type="button" class="ok" id="lnfsave">存起來</button><button type="button" id="lnfcancel">取消</button></div><p class="lnmsg" id="lnmsg"></p></div>`}
 function loanRender(){loanLt();const v=el('v-loan');if(!v||v.hidden)return;
- if(!LOANOK){if(!el('lnlock'))v.innerHTML=`<a class="back" href="#top">‹ 回可愛的家</a><h2>房貸</h2><form class="lnc lnlock" id="lnlock"><h3>🔒 這頁有密碼</h3><label>請輸入密碼<input type="password" inputmode="numeric" autocomplete="off" id="lnpw"></label><button type="submit">打開</button><p class="lnmsg" id="lnpwm"></p></form>`;return}const op=[...v.querySelectorAll('details')].map(d=>d.open),fm=el('lnform')&&el('lnform').innerHTML;
+ if(!LOANOK){if(!el('lnlock'))v.innerHTML=`<a class="back" href="#loancalc">‹ 回房貸</a><h2>我的房貸</h2><form class="lnc lnlock" id="lnlock"><h3>🔒 這頁有密碼</h3><label>請輸入密碼<input type="password" inputmode="numeric" autocomplete="off" id="lnpw"></label><button type="submit">打開</button><p class="lnmsg" id="lnpwm"></p></form>`;return}const op=[...v.querySelectorAll('details')].map(d=>d.open),fm=el('lnform')&&el('lnform').innerHTML;
  v.innerHTML=loanView();v.querySelectorAll('details').forEach((d,i)=>{if(op[i])d.open=true});if(fm)el('lnform').innerHTML=lnFormHtml();lnCalc()}
 async function loanInit(){if(LOAN.started)return;LOAN.started=true;
  const t=setTimeout(()=>{if(LOAN.mode==='load'){LOAN.mode='local';lnLocal();loanRender()}},10000);
@@ -1699,7 +1714,27 @@ document.addEventListener('click',async e=>{const t=e.target;if(!t.closest||!t.c
   if(!(await loanSave())){m.textContent='這次沒有存成功，請再試一次。';return}el('lnform').innerHTML='';loanRender();window.scrollTo(0,0)}});
 document.addEventListener('submit',async e=>{if(e.target.id!=='lnlock')return;e.preventDefault();const b=e.target.querySelector('button'),m=el('lnpwm');b.disabled=true;m.textContent='';
  const ok=await loanUnlock(el('lnpw').value);b.disabled=false;if(ok){loanRender()}else{m.textContent='密碼不對，再試一次。';el('lnpw').select()}});
-function route(){if(typeof TL!=='undefined'&&TL.on&&location.hash!=='#timer'){history.replaceState(null,'','#timer');return}const h=location.hash.slice(1);let on=h==='cabinet'||h==='home'?'home':'top';if(h==='supplies'||h.startsWith('supplies-')){on='sup';SUP.cat=h.slice(9)}if(h==='calendar'){on='cal'}if(h==='timer'){on='tmr'}if(h==='kit'){on='kit'}if(h==='policy'||h.startsWith('policy-')){on='pol'}if(h==='loan'){on='loan'}if(h==='cream'||h.startsWith('cream-')){on='cream';window.creamRoute&&creamRoute(h==='cream'?'':h.slice(6))}if(h==='cards'){on='cards';el('v-cards').innerHTML=cardsTop()}else if(h.startsWith('cards-')){const c=CARDS.find(c=>'cards-'+c.id===h);if(c){on='cards';el('v-cards').innerHTML=cardsCat(c)}}closeLb();
+/* 房貸試算（一般試算，不用密碼） */
+const LC={amt:1000,rate:2.355,yrs:30,grace:0};
+function lcCalc(){const P=LC.amt*10000,r=LC.rate/100/12,n=Math.round(LC.yrs*12),g=Math.min(Math.round(LC.grace*12),n-1),m=n-g,o=el('lcout');if(!o)return;
+ if(!(P>0)||!(n>0)||!(LC.rate>=0)){o.innerHTML='<p>請把金額、利率、年數填好。</p>';return}
+ const gi=Math.round(P*r);const pm=r?P*r/(1-Math.pow(1+r,-m)):P/m;const ti1=pm*m-P+gi*g;
+ const pp=P/m,f2=pp+P*r,l2=pp+pp*r,ti2=r*pp*m*(m+1)/2+gi*g;
+ o.innerHTML=`<table class="lncmp"><thead><tr><th></th><th>本息平均攤還</th><th>本金平均攤還</th></tr></thead><tbody>
+${g?`<tr><th>寬限期每月</th><td colspan="2"><b>${money(gi)} 元</b><small>前 ${LC.grace} 年只繳利息</small></td></tr>`:''}
+<tr><th>每月繳費</th><td><b>${money(pm)} 元</b><small>每期都一樣</small></td><td><b>${money(f2)} 元</b><small>第一期最多，逐月變少，最後一期 ${money(l2)} 元</small></td></tr>
+<tr><th>總利息</th><td>${money(ti1)} 元</td><td>${money(ti2)} 元</td></tr>
+<tr><th>總共要還</th><td>${money(P+ti1)} 元</td><td>${money(P+ti2)} 元</td></tr></tbody></table>
+<small style="color:#888">本息平均攤還：每月固定，一開始壓力比較小，台灣房貸大多用這種。本金平均攤還：一開始繳比較多，但總利息比較少。利率會變動的貸款，實際金額以銀行為準。</small>`}
+function lcRender(){const v=el('v-lcalc');if(!v)return;v.innerHTML=`<a class="back" href="#top">‹ 回可愛的家</a><h2>房貸</h2><a class="lnc lnlink lnmine" href="#loan"><b>🔒 我的房貸</b><span>已繳幾期、餘額、下一期繳多少、升息和提前還款試算（要輸入密碼）</span></a><h3 class="lch">房貸試算</h3><p class="lead">輸入數字就會馬上算，兩種還款方式並排比較。</p>
+<div class="lnc lcin"><label>貸款金額（萬元）<input id="lca" type="number" inputmode="decimal" value="${LC.amt}"></label>
+<label>年利率（%）<input id="lcr" type="number" step="0.001" inputmode="decimal" value="${LC.rate}"></label>
+<label>貸款年數<input id="lcy" type="number" inputmode="numeric" value="${LC.yrs}"><div class="lcyrs">${[20,30,40].map(y=>`<button type="button" class="lcyr${LC.yrs===y?' on':''}" data-y="${y}">${y} 年</button>`).join('')}</div></label>
+<label>寬限期（年，只繳利息，沒有就填 0）<input id="lcg" type="number" inputmode="numeric" value="${LC.grace}"></label></div>
+<div class="lnc"><h3>試算結果</h3><div id="lcout"></div></div>`;lcCalc()}
+document.addEventListener('input',e=>{const t=e.target;if(!t||!t.closest||!t.closest('#v-lcalc'))return;const k={lca:'amt',lcr:'rate',lcy:'yrs',lcg:'grace'}[t.id];if(!k)return;LC[k]=+t.value;if(k==='yrs')document.querySelectorAll('#v-lcalc .lcyr').forEach(b=>b.classList.toggle('on',+b.dataset.y===LC.yrs));lcCalc()});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#v-lcalc .lcyr');if(!b)return;LC.yrs=+b.dataset.y;el('lcy').value=LC.yrs;document.querySelectorAll('#v-lcalc .lcyr').forEach(x=>x.classList.toggle('on',x===b));lcCalc()});
+function route(){if(typeof TL!=='undefined'&&TL.on&&location.hash!=='#timer'){history.replaceState(null,'','#timer');return}const h=location.hash.slice(1);let on=h==='cabinet'||h==='home'?'home':'top';if(h==='supplies'||h.startsWith('supplies-')){on='sup';SUP.cat=h.slice(9)}if(h==='calendar'){on='cal'}if(h==='timer'){on='tmr'}if(h==='kit'){on='kit'}if(h==='policy'||h.startsWith('policy-')){on='pol'}if(h==='loan'){on='loan'}if(h==='loancalc'){on='lcalc'}if(h==='cream'||h.startsWith('cream-')){on='cream';window.creamRoute&&creamRoute(h==='cream'?'':h.slice(6))}if(h==='cards'){on='cards';el('v-cards').innerHTML=cardsTop()}else if(h.startsWith('cards-')){const c=CARDS.find(c=>'cards-'+c.id===h);if(c){on='cards';el('v-cards').innerHTML=cardsCat(c)}}closeLb();
  for(const k in S){const s=S[k];
   if(h===k){on='sec';el('v-sec').innerHTML=secView(s)}
   else if(h===k+'-home'&&s.home.length&&!s.noMine){on='cat';el('v-cat').innerHTML=homeView(s)}
@@ -1707,7 +1742,7 @@ function route(){if(typeof TL!=='undefined'&&TL.on&&location.hash!=='#timer'){hi
   else if(h===k+'-compare'&&s.fam){on='cat';el('v-cat').innerHTML=cmpView(s)}
   else if(h===k+'-itch'){on='cat';el('v-cat').innerHTML=itchView(s)}
   else if(h.startsWith(s.p+'-')&&s.byId[h.slice(2)]){on='cat';el('v-cat').innerHTML=catView(s,s.byId[h.slice(2)])}}
- for(const k in V)el(V[k]).hidden=k!==on;if(on==='sup'){supRender();supInit()}if(on==='cal'){calRender();calInit()}if(on==='tmr')tmRender();if(on==='kit')kitRender();if(on==='pol'){polRender();polInit()}if(on==='loan'){loanRender();loanInit()}window.scrollTo(0,0)}
+ for(const k in V)el(V[k]).hidden=k!==on;if(on==='sup'){supRender();supInit()}if(on==='cal'){calRender();calInit()}if(on==='tmr')tmRender();if(on==='kit')kitRender();if(on==='pol'){polRender();polInit()}if(on==='loan'){loanRender();loanInit()}if(on==='lcalc')lcRender();window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();kitLt();setTimeout(supInit,0);setTimeout(polInit,0);
 }
 </script>
