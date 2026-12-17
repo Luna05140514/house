@@ -241,7 +241,7 @@ table.hl td{text-align:left;font-weight:400}
 .bc.noimg{grid-template-columns:minmax(0,300px) minmax(0,1fr)}.bc.noimg .bcph{display:flex}
 @media(max-width:600px){.bc{grid-template-columns:minmax(0,1fr)}}
 .dr.d10{--k:#6b4fa0}
-.dr.d11{--k:#1f7a6d}.hgrp{margin:30px 0 -12px;font-size:20px;display:flex;align-items:center;gap:10px}.hgrp::after{content:"";flex:1;height:2px;background:currentColor;opacity:.15}#loanlt[hidden]{display:none}
+.dr.d11{--k:#1f7a6d}.htabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:22px 0 -6px;position:sticky;top:0;z-index:5;padding:8px 0;background:var(--bg,#faf7f2)}.htab{font:inherit;font-weight:800;font-size:18px;min-height:48px;border:2px solid currentColor;border-radius:14px;background:transparent;color:inherit;opacity:.55;cursor:pointer;position:relative}.htab.on{opacity:1;background:#2b3440;color:#fff;border-color:#2b3440}.htab i{position:absolute;top:6px;right:8px;width:10px;height:10px;border-radius:50%;display:none}.htab i.yellow{display:block;background:#f2b705}.htab i.red{display:block;background:#e0392b}.hpane[hidden]{display:none}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .htab.on{background:#fff;color:#1f2a33;border-color:#fff}}:root[data-theme=dark] .htab.on{background:#fff;color:#1f2a33;border-color:#fff}#loanlt[hidden]{display:none}
 #v-loan{--lk:#1f7a6d}
 .lnc{background:#fff;color:#222;border-radius:18px;padding:16px 18px;margin:12px 0;box-shadow:0 2px 0 rgba(0,0,0,.06)}
 .lnc h3{margin:0 0 8px;font-size:19px;color:#155a50}
@@ -275,6 +275,7 @@ table.hl td{text-align:left;font-weight:400}
 #v-lcalc .lnc h3{color:#1d5f86}#v-lcalc table,#v-lcalc th,#v-lcalc td{background:transparent!important;color:#222!important;border-color:#d6e3ec!important}#v-lcalc .lncmp thead th{background:#e6f1f8!important;color:#1d5f86!important}#v-lcalc .lncmp tbody th{color:#555!important}
 .lnlink{display:flex;flex-direction:column;gap:4px;text-decoration:none;border-left:8px solid #2a7fb0}.lnlink b{font-size:18px;color:#1d5f86}.lnlink span{font-size:14px;color:#555}#v-loan .lnlink b{color:#1d5f86!important}#v-loan .lnlink span{color:#555!important}
 .lnmine{border-left-color:#1f7a6d!important}#v-lcalc .lnmine b{color:#155a50!important;font-size:20px}#v-lcalc .lnmine span{color:#555!important}.lch{margin:18px 0 0;font-size:20px}
+#updbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;display:flex;align-items:center;gap:10px;background:#1f2a33;color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:640px;margin:0 auto}#updbar[hidden]{display:none}#updbar div{flex:1;display:flex;flex-direction:column;gap:2px}#updbar b{font-size:16px}#updbar span{font-size:13px;opacity:.85}#updbar button{font:inherit;font-weight:800;border:0;border-radius:10px;padding:8px 14px;cursor:pointer;background:#f2b705;color:#222;white-space:nowrap}#updbar #updx{background:transparent;color:#fff;padding:8px}
 .lnlock label{display:block;font-weight:700;margin:6px 0 10px}.lnlock input{display:block;font:inherit;font-size:20px;letter-spacing:.2em;width:100%;max-width:14em;box-sizing:border-box;padding:9px 10px;border:1px solid #bcd6d0;border-radius:10px;margin-top:6px;background:#fff;color:#222}.lnlock button{font:inherit;font-weight:800;font-size:17px;border:0;background:var(--lk);color:#fff;border-radius:12px;padding:10px 22px;cursor:pointer}
 .pwrap{--pk:#6b4fa0}
 .ptabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 12px}.ptab{font:inherit;font-weight:800;font-size:16px;border:2px solid var(--pk);background:#fff;color:var(--pk);border-radius:14px;padding:10px 6px;cursor:pointer}.ptab.on{background:var(--pk);color:#fff}
@@ -321,8 +322,8 @@ table.hl td{text-align:left;font-weight:400}
 <section class="view" id="v-top">
 <h1>可愛的家</h1>
 <p class="lead">家裡的大小事都整理在這裡，點一張卡片進去。</p>
-<h3 class="hgrp">每天用</h3>
-<div class="home">
+<div class="htabs" role="tablist"><button type="button" class="htab" data-g="d">日常<i></i></button><button type="button" class="htab" data-g="h">家用<i></i></button><button type="button" class="htab" data-g="p">保障<i></i></button></div>
+<div class="home hpane" data-g="d">
 <a class="dr d7" href="#calendar">
 <div class="art"><svg viewBox="0 0 220 160" aria-hidden="true">
 <ellipse cx="110" cy="148" rx="92" ry="8" fill="#000" opacity=".15"/>
@@ -346,8 +347,7 @@ table.hl td{text-align:left;font-weight:400}
 <div class="tx"><b>專注計時器</b><span>番茄鐘：專注 25 分鐘、休息 5 分鐘，時間到會響鈴提醒。</span></div>
 </a>
 </div>
-<h3 class="hgrp">家裡東西</h3>
-<div class="home">
+<div class="home hpane" data-g="h">
 <a class="dr d4" href="#cabinet">
 <div class="art"><svg viewBox="0 0 220 160" aria-hidden="true">
 <ellipse cx="110" cy="148" rx="92" ry="8" fill="#000" opacity=".15"/>
@@ -394,8 +394,7 @@ table.hl td{text-align:left;font-weight:400}
 <div class="tx"><b>避難包 <span class="lt" id="kitlt" hidden></span></b><span>避難包裡該有什麼：一樣一樣打勾，看還缺哪些、哪些快過期。</span></div>
 </a>
 </div>
-<h3 class="hgrp">保障</h3>
-<div class="home">
+<div class="home hpane" data-g="p">
 <a class="dr d10" href="#policy">
 <div class="art"><svg viewBox="0 0 220 160" aria-hidden="true">
 <ellipse cx="110" cy="148" rx="92" ry="8" fill="#000" opacity=".15"/>
@@ -1103,10 +1102,10 @@ document.addEventListener('change',e=>{const t=e.target;const a=t.closest&&t.clo
 document.addEventListener('submit',e=>{if(e.target.id!=='supf')return;e.preventDefault();const f=e.target,q=n=>f.querySelector('[name='+n+']').value;supAdd(q('n'),q('d'),q('l'),q('m'))});
 
 const CT=[['off','放假','#d0312d'],['al','特休','#1f8fb0'],['sick','病假','#e07a2b'],['work','上班','#5b6b8f'],['note','備註','#9a6bc9']];
-const CALDEF=new Set(['2026-12-02','2026-12-08','2026-12-09','2026-12-12','2026-12-16','2026-12-19','2026-12-20','2026-12-23','2026-12-24','2026-12-30','2027-01-02','2027-01-05','2027-01-06','2027-01-13','2027-01-20','2027-01-27','2027-01-30','2027-01-31']);
+const CALDEF=new Set(['2026-12-02','2026-12-08','2026-12-09','2026-12-12','2026-12-16','2026-12-19','2026-12-20','2026-12-23','2026-12-24','2026-12-30','2027-01-02','2027-01-05','2027-01-06','2027-01-13','2027-01-20','2027-01-27','2027-01-30','2027-01-31','2027-02-03','2027-02-04','2027-02-05','2027-02-06','2027-02-07','2027-02-10','2027-02-17','2027-02-24','2027-02-27','2027-02-28','2027-03-01']);
 const CALNOTE={"2026-12-05":["只有芯上…","甄去植物園","西松校慶"],"2026-12-06":["去看聖誕樹，信義…"],"2026-12-10":["還書"],"2026-12-12":["早上8:30 童軍團（只有芯）","提早去游泳佔位置"],"2026-12-13":["去看聖誕樹，信義…","已預約游泳 15:30"],"2026-12-17":["翊甄美術館校外教學"],"2026-12-19":["童軍露營","游泳期末考，提早…"],"2026-12-20":["童軍露營","佩芯舞蹈表演"],"2026-12-23":["佩芯學校活動"],"2026-12-26":["游泳課"],"2026-12-29":["請假聽佩芯聯合評估（台安醫院拿報告，下午 小兒復健科 11號、小兒心智科 22號）"],"2026-12-31":["佩芯學校語言課…"],"2027-01-02":["游泳課"],"2027-01-05":["下午2:00–2:30 有…"],"2027-01-06":["下午請假"],"2027-01-08":["YMCA寒假游泳課…"],"2027-01-09":["甄安親班期末考加強","游泳課"],"2027-01-12":["甄期末考"],"2027-01-13":["甄期末考"],"2027-01-16":["早上8:30 童軍團","游泳期末考","游泳課","童軍露營 13:30～隔天13:30（臺北市碧山露營場，內湖區碧山路26-6號）"],"2027-01-17":["童軍露營 13:30～隔天13:30（臺北市碧山露營場，內湖區碧山路26-6號）"],"2027-01-21":["放寒假"],"2027-01-22":["放寒假"],"2027-01-23":["放寒假"],"2027-01-24":["放寒假"],"2027-01-25":["放寒假"],"2027-01-26":["放寒假"],"2027-01-27":["放寒假"],"2027-01-28":["放寒假"],"2027-01-29":["放寒假"],"2027-01-30":["早上8:30 童軍團（只有芯）","放寒假"],"2027-01-31":["佩芯生日","放寒假"],"2027-02-01":["放寒假"],"2027-02-02":["放寒假"],"2027-02-03":["放寒假","游泳要把…"],"2027-02-04":["過年","放寒假"],"2027-02-05":["過年","放寒假"],"2027-02-06":["過年","放寒假"],"2027-02-07":["過年"],"2027-02-08":["過年"],"2027-02-09":["過年"],"2027-02-10":["過年"],"2027-02-27":["甄芯看牙齒","岳父母來台"],"2027-02-28":["岳父母來台"],"2027-03-01":["岳父母來台"],"2027-06-12":["爸媽北江"],"2027-06-13":["爸媽北江"],"2027-06-14":["爸媽北江"],"2027-06-15":["爸媽北江"],"2027-06-16":["爸媽北江"],"2027-06-17":["爸媽北江"],"2027-06-18":["爸媽北江"],"2027-06-19":["爸媽北江"],"2027-06-20":["爸媽北江"],"2027-06-21":["爸媽北江"],"2027-06-22":["爸媽北江"],"2027-06-23":["爸媽北江"],"2027-06-24":["爸媽北江"],"2027-07-11":["郵輪"],"2027-07-12":["郵輪"],"2027-07-13":["郵輪"],"2027-07-14":["郵輪"],"2027-07-15":["郵輪"]};
-const CALCO={"2027-01-01": ["瑤", "嫻"], "2027-01-02": ["嫻"], "2027-01-03": ["甫", "嫻"], "2027-01-04": ["齊"], "2027-01-06": ["瑤"], "2027-01-08": ["瑤"], "2027-01-10": ["瑤"], "2027-01-13": ["嫻"], "2027-01-14": ["甫", "瑤"], "2027-01-15": ["齊", "瑤"], "2027-01-16": ["齊", "瑤"], "2027-01-17": ["齊", "瑤"], "2027-01-18": ["齊"], "2027-01-19": ["瑤"], "2027-01-20": ["瑤"], "2027-01-21": ["瑤"], "2027-01-22": ["瑤"], "2027-01-23": ["瑤"], "2027-01-27": ["甫"], "2027-01-28": ["瑤"], "2027-01-29": ["瑤"]};
-const COC={'東':'#d0312d','瑤':'#c2185b','嫻':'#7b1fa2','甫':'#1565c0','齊':'#2e7d32'};
+const CALCO={"2026-12-28": ["甫", "瑤"], "2026-12-29": ["瑤", "嫻"], "2026-12-30": ["嫻"], "2026-12-31": ["齊", "嫻"], "2027-01-01": ["瑤", "嫻"], "2027-01-02": ["嫻"], "2027-01-03": ["甫", "嫻"], "2027-01-04": ["齊"], "2027-01-06": ["瑤"], "2027-01-08": ["瑤"], "2027-01-10": ["瑤"], "2027-01-13": ["嫻"], "2027-01-14": ["甫", "瑤"], "2027-01-15": ["齊", "瑤"], "2027-01-16": ["齊", "瑤"], "2027-01-17": ["齊", "瑤"], "2027-01-18": ["齊", "嫻"], "2027-01-19": ["甫", "瑤"], "2027-01-20": ["瑤"], "2027-01-21": ["瑤"], "2027-01-22": ["瑤"], "2027-01-23": ["瑤"], "2027-01-27": ["甫"], "2027-01-28": ["瑤"], "2027-01-29": ["瑤"], "2027-02-04": ["瑤"], "2027-02-05": ["放假"], "2027-02-06": ["放假"], "2027-02-07": ["放假"], "2027-02-08": ["甫", "齊"], "2027-02-09": ["甫", "齊"], "2027-02-21": ["齊"], "2027-02-27": ["甫"], "2027-02-28": ["甫"], "2027-03-07": ["齊"], "2027-03-16": ["嫻"], "2027-03-17": ["嫻"], "2027-03-18": ["嫻"], "2027-03-19": ["嫻"], "2027-03-20": ["嫻"], "2027-03-21": ["嫻"], "2027-03-22": ["齊", "嫻"], "2027-03-23": ["齊"], "2027-03-24": ["齊"], "2027-03-25": ["齊"], "2027-03-26": ["齊"], "2027-03-30": ["齊"]};
+const COC={'東':'#d0312d','瑤':'#f08c00','嫻':'#7b1fa2','甫':'#1565c0','齊':'#2e7d32','放假':'#d0312d'};
 const coWho=k=>{const e=calGet(k);return [...(e&&e.t==='off'?['東']:[]),...(CALCO[k]||[])]};
 const calGet=k=>{const e=CAL.days[k];if(e)return e.t==='none'?null:e;return CALDEF.has(k)?{t:'off'}:null};
 const CAL={days:{},mode:'load',ref:null,busy:false,next:false,ym:null,sel:null,view:(()=>{try{return localStorage.getItem('calView')||'me'}catch(e){return 'me'}})()};
@@ -1143,14 +1142,14 @@ function calRender(){const v=el('v-cal');if(!v||v.hidden&&location.hash!=='#cale
  const cnt={};
  for(let d=1;d<=n;d++){const k=`${y}-${pad(m+1)}-${pad(d)}`,e=calGet(k),ty=e&&e.t==='off'&&CT[0];if(ty)cnt[ty[0]]=(cnt[ty[0]]||0)+1;
   const wd=(lead+d-1)%7;
-  if(CAL.view==='co'){const w=coWho(k);for(const p of w)cnt['co'+p]=(cnt['co'+p]||0)+1;cells.push(`<button type="button" class="cd${k===td?' tdy':''}${wd>4?' we':''}${CAL.focus===k?' sel':''}" data-k="${k}"><span class="cn">${d}</span><span class="cco">${w.map(p=>`<i style="--c:${COC[p]||'#555'}">${p}</i>`).join('')}</span></button>`);continue}
+  if(CAL.view==='co'){const all=(CALCO[k]||[]).includes('放假'),w=all?['放假']:coWho(k);for(const p of all?Object.keys(COC).filter(p=>p!=='放假'):w)cnt['co'+p]=(cnt['co'+p]||0)+1;cells.push(`<button type="button" class="cd${k===td?' tdy':''}${wd>4?' we':''}${CAL.focus===k?' sel':''}" data-k="${k}"><span class="cn">${d}</span><span class="cco">${w.map(p=>`<i style="--c:${COC[p]||'#555'}">${p}</i>`).join('')}</span></button>`);continue}
   cells.push(`<button type="button" class="cd${k===td?' tdy':''}${wd>4?' we':''}${CAL.focus===k?' sel':''}" data-k="${k}" ${ty?`style="--c:${ty[2]}"`:''}><span class="cn">${d}</span>${ty?`<span class="ctg">${ty[1]}</span>`:''}${e&&e.n&&!(CALNOTE[k]||[]).includes(e.n)?`<span class="cno">${esc(e.n)}</span>`:''}${(CALNOTE[k]||[]).map(n=>`<span class="cno fam">${esc(n)}</span>`).join('')}</button>`)}
  const s=CAL.sel&&CAL.sel.startsWith(`${y}-${pad(m+1)}-`)?CAL.sel:null,se=s&&calGet(s);
  v.innerHTML=`<a class="back" href="#top">‹ 回可愛的家</a><h2>行事曆假表</h2>
 ${CAL.mode==='load'?'<p class="lead">讀取中…</p>':''}${CAL.mode==='local'?'<p class="snote">現在連不到雲端，資料先存在這支手機上。</p>':''}<p id="calmsg" class="snote" role="status"></p>
 <div class="calbar"><button type="button" class="cnav" data-d="-1" aria-label="上個月">‹</button><b>${y} 年 ${m+1} 月</b><button type="button" class="cnav" data-d="1" aria-label="下個月">›</button><button type="button" class="ctoday">今天</button></div>
 <div class="cvsw"><button type="button" data-v="me" class="${CAL.view!=='co'?'on':''}">我的假表</button><button type="button" data-v="co" class="${CAL.view==='co'?'on':''}">公司休假</button></div>
-${CAL.view==='co'?`<div class="csum">${Object.keys(COC).filter(p=>cnt['co'+p]).map(p=>`<span style="--c:${COC[p]}"><i></i>${p} ${cnt['co'+p]} 天</span>`).join('')||'<span class="snote">這個月還沒有公司休假資料。</span>'}</div>`:`<div class="csum">${CT.filter(c=>cnt[c[0]]).map(c=>`<span style="--c:${c[2]}"><i></i>${c[1]} ${cnt[c[0]]} 天</span>`).join('')||'<span class="snote">這個月還沒有標記，點日期開始。</span>'}</div>`}
+${CAL.view==='co'?`<div class="csum">${Object.keys(COC).filter(p=>p!=='放假'&&cnt['co'+p]).map(p=>`<span style="--c:${COC[p]}"><i></i>${p} ${cnt['co'+p]} 天</span>`).join('')||'<span class="snote">這個月還沒有公司休假資料。</span>'}</div>`:`<div class="csum">${CT.filter(c=>cnt[c[0]]).map(c=>`<span style="--c:${c[2]}"><i></i>${c[1]} ${cnt[c[0]]} 天</span>`).join('')||'<span class="snote">這個月還沒有標記，點日期開始。</span>'}</div>`}
 <div class="calwrap"><div class="cal"><div class="cw">一</div><div class="cw">二</div><div class="cw">三</div><div class="cw">四</div><div class="cw">五</div><div class="cw we">六</div><div class="cw we">日</div>${cells.join('')}</div>${CAL.view==='co'?'':calMonthList(y,m)}</div>
 ${s?`<div class="cmodal"><div class="cedit" role="dialog" aria-modal="true"><b>${+s.slice(5,7)} 月 ${+s.slice(8)} 日（${'日一二三四五六'[pd(s).getDay()]}）</b><div class="ctypes">${CT.filter(c=>c[0]==='off').map(c=>`<button type="button" class="cty${se&&se.t===c[0]?' on':''}" data-t="${c[0]}" style="--c:${c[2]}">${c[1]}</button>`).join('')}</div>
 ${CALNOTE[s]?`<p class="cfam">${CALNOTE[s].map(esc).join('、')}</p>`:''}<label class="cnl">我的備註<input id="cnote" maxlength="40" value="${se&&se.n?esc(se.n):''}" placeholder="例如：看醫生、出國"></label>
@@ -1734,6 +1733,20 @@ function lcRender(){const v=el('v-lcalc');if(!v)return;v.innerHTML=`<a class="ba
 <div class="lnc"><h3>試算結果</h3><div id="lcout"></div></div>`;lcCalc()}
 document.addEventListener('input',e=>{const t=e.target;if(!t||!t.closest||!t.closest('#v-lcalc'))return;const k={lca:'amt',lcr:'rate',lcy:'yrs',lcg:'grace'}[t.id];if(!k)return;LC[k]=+t.value;if(k==='yrs')document.querySelectorAll('#v-lcalc .lcyr').forEach(b=>b.classList.toggle('on',+b.dataset.y===LC.yrs));lcCalc()});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#v-lcalc .lcyr');if(!b)return;LC.yrs=+b.dataset.y;el('lcy').value=LC.yrs;document.querySelectorAll('#v-lcalc .lcyr').forEach(x=>x.classList.toggle('on',x===b));lcCalc()});
+/* 新版通知 */
+const BUILD='20261217-2038',BUILDNOTE='行事曆：公司休假裡瑤改成橘色，和東分得開。';
+function updBar(html,btn){let b=el('updbar');if(!b){b=document.createElement('div');b.id='updbar';document.body.appendChild(b)}
+ b.innerHTML=`<div>${html}</div>${btn?'<button type="button" id="updgo">重新整理</button>':''}<button type="button" id="updx" aria-label="關閉">✕</button>`;b.hidden=false}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#updgo')){location.reload();return}if(e.target.closest&&e.target.closest('#updx')){el('updbar').hidden=true}});
+try{const seen=localStorage.getItem('siteBuild');if(seen&&seen!==BUILD)updBar(`<b>可愛的家更新了</b><span>${esc(BUILDNOTE)}</span>`,0);localStorage.setItem('siteBuild',BUILD)}catch(e){}
+async function updCheck(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j&&j.b&&j.b>BUILD)updBar(`<b>有新版，請重新整理</b><span>${esc(j.n||'')}</span>`,1)}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)updCheck()});setInterval(updCheck,5*60*1000);setTimeout(updCheck,3000);
+/* 首頁三分頁 */
+function hTab(g){if(!['d','h','p'].includes(g))g='d';
+ document.querySelectorAll('.htab').forEach(b=>{b.classList.toggle('on',b.dataset.g===g);b.setAttribute('aria-selected',b.dataset.g===g)});document.querySelectorAll('.hpane').forEach(x=>x.hidden=x.dataset.g!==g);hDots()}
+function hDots(){document.querySelectorAll('.htab').forEach(b=>{const L=[...document.querySelectorAll(`.hpane[data-g="${b.dataset.g}"] .lt`)].filter(l=>!l.hidden).map(l=>l.className);b.querySelector('i').className=L.some(c=>/red/.test(c))?'red':L.some(c=>/yellow/.test(c))?'yellow':''})}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.htab');if(b)hTab(b.dataset.g)});
+hTab('d');
 function route(){if(typeof TL!=='undefined'&&TL.on&&location.hash!=='#timer'){history.replaceState(null,'','#timer');return}const h=location.hash.slice(1);let on=h==='cabinet'||h==='home'?'home':'top';if(h==='supplies'||h.startsWith('supplies-')){on='sup';SUP.cat=h.slice(9)}if(h==='calendar'){on='cal'}if(h==='timer'){on='tmr'}if(h==='kit'){on='kit'}if(h==='policy'||h.startsWith('policy-')){on='pol'}if(h==='loan'){on='loan'}if(h==='loancalc'){on='lcalc'}if(h==='cream'||h.startsWith('cream-')){on='cream';window.creamRoute&&creamRoute(h==='cream'?'':h.slice(6))}if(h==='cards'){on='cards';el('v-cards').innerHTML=cardsTop()}else if(h.startsWith('cards-')){const c=CARDS.find(c=>'cards-'+c.id===h);if(c){on='cards';el('v-cards').innerHTML=cardsCat(c)}}closeLb();
  for(const k in S){const s=S[k];
   if(h===k){on='sec';el('v-sec').innerHTML=secView(s)}
@@ -1742,7 +1755,7 @@ function route(){if(typeof TL!=='undefined'&&TL.on&&location.hash!=='#timer'){hi
   else if(h===k+'-compare'&&s.fam){on='cat';el('v-cat').innerHTML=cmpView(s)}
   else if(h===k+'-itch'){on='cat';el('v-cat').innerHTML=itchView(s)}
   else if(h.startsWith(s.p+'-')&&s.byId[h.slice(2)]){on='cat';el('v-cat').innerHTML=catView(s,s.byId[h.slice(2)])}}
- for(const k in V)el(V[k]).hidden=k!==on;if(on==='sup'){supRender();supInit()}if(on==='cal'){calRender();calInit()}if(on==='tmr')tmRender();if(on==='kit')kitRender();if(on==='pol'){polRender();polInit()}if(on==='loan'){loanRender();loanInit()}if(on==='lcalc')lcRender();window.scrollTo(0,0)}
+ for(const k in V)el(V[k]).hidden=k!==on;if(on==='top')setTimeout(hDots,0);if(on==='sup'){supRender();supInit()}if(on==='cal'){calRender();calInit()}if(on==='tmr')tmRender();if(on==='kit')kitRender();if(on==='pol'){polRender();polInit()}if(on==='loan'){loanRender();loanInit()}if(on==='lcalc')lcRender();window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();kitLt();setTimeout(supInit,0);setTimeout(polInit,0);
 }
 </script>
