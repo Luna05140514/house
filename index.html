@@ -180,7 +180,8 @@ html.tlocked,html.tlocked body{overflow:hidden;overscroll-behavior:none}
 .cco .call{grid-column:1/3}
 .ctop{display:flex;justify-content:space-between;align-items:center;gap:3px}
 .ctop .cco{margin-top:0}
-.cco i{font-style:normal;font-size:14px;font-weight:800;color:#fff;background:var(--c);border-radius:6px;padding:1px 5px;line-height:1.3}
+.cco i{font-style:normal;font-size:15px;font-weight:800;color:var(--c);line-height:1.25}
+.cco{column-gap:8px}
 .calbar{display:flex;align-items:center;gap:10px;margin:8px 0 10px}.calbar b{font-size:22px;min-width:9em;text-align:center}.cnav,.ctoday{font:inherit;font-size:18px;font-weight:700;border:0;border-radius:10px;padding:6px 14px;background:#fff;color:#2d4f8f;cursor:pointer}.ctoday{font-size:15px;margin-left:auto}
 .csum{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;font-size:14px}.csum span{display:flex;align-items:center;gap:5px}.csum i{width:12px;height:12px;border-radius:3px;background:var(--c)}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;background:#fbfaf6;border-radius:12px;padding:10px;border:1px solid #ddd}
@@ -1740,7 +1741,7 @@ function lcRender(){const v=el('v-lcalc');if(!v)return;v.innerHTML=`<a class="ba
 document.addEventListener('input',e=>{const t=e.target;if(!t||!t.closest||!t.closest('#v-lcalc'))return;const k={lca:'amt',lcr:'rate',lcy:'yrs',lcg:'grace'}[t.id];if(!k)return;LC[k]=+t.value;if(k==='yrs')document.querySelectorAll('#v-lcalc .lcyr').forEach(b=>b.classList.toggle('on',+b.dataset.y===LC.yrs));lcCalc()});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#v-lcalc .lcyr');if(!b)return;LC.yrs=+b.dataset.y;el('lcy').value=LC.yrs;document.querySelectorAll('#v-lcalc .lcyr').forEach(x=>x.classList.toggle('on',x===b));lcCalc()});
 /* 新版通知 */
-const BUILD='20261218-1806',BUILDNOTE='行事曆：公司休假除了瑤，其他人照順序補位。';
+const BUILD='20261218-1813',BUILDNOTE='行事曆：公司休假名字改成只寫彩色字，不用框框。';
 function updBar(html,btn){let b=el('updbar');if(!b){b=document.createElement('div');b.id='updbar';document.body.appendChild(b)}
  b.innerHTML=`<div>${html}</div>${btn?'<button type="button" id="updgo">重新整理</button>':''}<button type="button" id="updx" aria-label="關閉">✕</button>`;b.hidden=false}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#updgo')){location.reload();return}if(e.target.closest&&e.target.closest('#updx')){el('updbar').hidden=true}});
