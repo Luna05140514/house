@@ -178,6 +178,8 @@ html.tlocked,html.tlocked body{overflow:hidden;overscroll-behavior:none}
 .cvsw button.on{background:#2d4f8f;color:#fff}
 .cco{display:grid;grid-template-columns:auto auto;justify-content:start;gap:3px;margin-top:2px}
 .cco .call{grid-column:1/3}
+.ctop{display:flex;justify-content:space-between;align-items:center;gap:3px}
+.ctop .cco{margin-top:0}
 .cco i{font-style:normal;font-size:14px;font-weight:800;color:#fff;background:var(--c);border-radius:6px;padding:1px 5px;line-height:1.3}
 .calbar{display:flex;align-items:center;gap:10px;margin:8px 0 10px}.calbar b{font-size:22px;min-width:9em;text-align:center}.cnav,.ctoday{font:inherit;font-size:18px;font-weight:700;border:0;border-radius:10px;padding:6px 14px;background:#fff;color:#2d4f8f;cursor:pointer}.ctoday{font-size:15px;margin-left:auto}
 .csum{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;font-size:14px}.csum span{display:flex;align-items:center;gap:5px}.csum i{width:12px;height:12px;border-radius:3px;background:var(--c)}
@@ -1108,7 +1110,7 @@ const CALNOTE={"2026-12-05": ["只有芯上…", "甄去植物園", "西松校�
 const CALCO={"2026-12-28": ["甫", "瑤"], "2026-12-29": ["瑤", "嫻"], "2026-12-30": ["嫻"], "2026-12-31": ["齊", "嫻"], "2027-01-01": ["瑤", "嫻"], "2027-01-02": ["嫻"], "2027-01-03": ["甫", "嫻"], "2027-01-04": ["齊"], "2027-01-06": ["瑤"], "2027-01-07": ["嫻"], "2027-01-08": ["瑤"], "2027-01-10": ["瑤"], "2027-01-13": ["嫻"], "2027-01-14": ["甫", "瑤"], "2027-01-15": ["齊", "瑤"], "2027-01-16": ["齊", "瑤"], "2027-01-17": ["齊", "瑤"], "2027-01-18": ["齊", "嫻"], "2027-01-19": ["甫", "瑤"], "2027-01-20": ["瑤"], "2027-01-21": ["瑤"], "2027-01-22": ["瑤"], "2027-01-23": ["瑤"], "2027-01-27": ["甫"], "2027-01-28": ["瑤"], "2027-01-29": ["瑤"], "2027-02-04": ["瑤"], "2027-02-05": ["放假"], "2027-02-06": ["放假"], "2027-02-07": ["放假"], "2027-02-08": ["甫", "齊"], "2027-02-09": ["甫", "齊"], "2027-02-21": ["齊"], "2027-02-27": ["甫"], "2027-02-28": ["甫"], "2027-03-07": ["齊"], "2027-03-16": ["嫻"], "2027-03-17": ["嫻"], "2027-03-18": ["嫻"], "2027-03-19": ["嫻"], "2027-03-20": ["嫻"], "2027-03-21": ["嫻"], "2027-03-22": ["齊", "嫻"], "2027-03-23": ["齊"], "2027-03-24": ["齊"], "2027-03-25": ["齊"], "2027-03-26": ["齊"], "2027-03-30": ["齊"]};
 const COC={'瑤':'#f08c00','東':'#d0312d','齊':'#2e7d32','嫻':'#7b1fa2','甫':'#1565c0','放假':'#d0312d'};
 const CONOTE={'2027-01-12':'尾牙'};
-const COSLOT=[['瑤',1,1],['東',2,1],['齊',2,2],['嫻',3,1],['甫',3,2]];
+const COSLOT=[['東',1,1],['齊',1,2],['嫻',2,1],['甫',2,2]];
 const COORD=k=>{const i=Object.keys(COC).indexOf(k);return i<0?99:i};
 const coWho=k=>{const e=calGet(k);return [...(e&&e.t==='off'?['東']:[]),...(CALCO[k]||[])]};
 const calGet=k=>{const e=CAL.days[k];if(e)return e.t==='none'?null:e;return CALDEF.has(k)?{t:'off'}:null};
@@ -1146,7 +1148,7 @@ function calRender(){const v=el('v-cal');if(!v||v.hidden&&location.hash!=='#cale
  const cnt={};
  for(let d=1;d<=n;d++){const k=`${y}-${pad(m+1)}-${pad(d)}`,e=calGet(k),ty=e&&e.t==='off'&&CT[0];if(ty)cnt[ty[0]]=(cnt[ty[0]]||0)+1;
   const wd=(lead+d-1)%7;
-  if(CAL.view==='co'){const all=(CALCO[k]||[]).includes('放假'),w=all?['放假']:coWho(k).sort((a,b)=>COORD(a)-COORD(b));for(const p of all?Object.keys(COC).filter(p=>p!=='放假'):w)cnt['co'+p]=(cnt['co'+p]||0)+1;cells.push(`<button type="button" class="cd${k===td?' tdy':''}${wd>4?' we':''}${CAL.focus===k?' sel':''}" data-k="${k}"><span class="cn">${d}</span><span class="cco">${all?`<i class="call" style="--c:${COC['放假']}">放假</i>`:COSLOT.map(([p,r,c])=>`<i style="--c:${COC[p]};grid-row:${r};grid-column:${c}${w.includes(p)?'':';visibility:hidden'}">${p}</i>`).join('')}</span>${CONOTE[k]?`<span class="cno fam">${CONOTE[k]}</span>`:''}</button>`);continue}
+  if(CAL.view==='co'){const all=(CALCO[k]||[]).includes('放假'),w=all?['放假']:coWho(k).sort((a,b)=>COORD(a)-COORD(b));for(const p of all?Object.keys(COC).filter(p=>p!=='放假'):w)cnt['co'+p]=(cnt['co'+p]||0)+1;cells.push(`<button type="button" class="cd${k===td?' tdy':''}${wd>4?' we':''}${CAL.focus===k?' sel':''}" data-k="${k}"><span class="ctop"><span class="cco"><i style="--c:${COC['瑤']}${!all&&w.includes('瑤')?'':';visibility:hidden'}">瑤</i></span><span class="cn">${d}</span></span><span class="cco">${all?`<i class="call" style="--c:${COC['放假']}">放假</i>`:COSLOT.filter(([p])=>w.includes(p)).map(([p])=>`<i style="--c:${COC[p]}">${p}</i>`).join('')}</span>${CONOTE[k]?`<span class="cno fam">${CONOTE[k]}</span>`:''}</button>`);continue}
   cells.push(`<button type="button" class="cd${k===td?' tdy':''}${wd>4?' we':''}${CAL.focus===k?' sel':''}" data-k="${k}" ${ty?`style="--c:${ty[2]}"`:''}><span class="cn">${d}</span>${ty?`<span class="ctg">${ty[1]}</span>`:''}${e&&e.n&&!(CALNOTE[k]||[]).includes(e.n)?`<span class="cno">${esc(e.n)}</span>`:''}${(CALNOTE[k]||[]).map(n=>`<span class="cno fam">${esc(n)}</span>`).join('')}</button>`)}
  const s=CAL.sel&&CAL.sel.startsWith(`${y}-${pad(m+1)}-`)?CAL.sel:null,se=s&&calGet(s);
  v.innerHTML=`<a class="back" href="#top">‹ 回可愛的家</a><h2>行事曆假表</h2>
@@ -1738,7 +1740,7 @@ function lcRender(){const v=el('v-lcalc');if(!v)return;v.innerHTML=`<a class="ba
 document.addEventListener('input',e=>{const t=e.target;if(!t||!t.closest||!t.closest('#v-lcalc'))return;const k={lca:'amt',lcr:'rate',lcy:'yrs',lcg:'grace'}[t.id];if(!k)return;LC[k]=+t.value;if(k==='yrs')document.querySelectorAll('#v-lcalc .lcyr').forEach(b=>b.classList.toggle('on',+b.dataset.y===LC.yrs));lcCalc()});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#v-lcalc .lcyr');if(!b)return;LC.yrs=+b.dataset.y;el('lcy').value=LC.yrs;document.querySelectorAll('#v-lcalc .lcyr').forEach(x=>x.classList.toggle('on',x===b));lcCalc()});
 /* 新版通知 */
-const BUILD='20261218-1759',BUILDNOTE='行事曆：1/12 加尾牙。';
+const BUILD='20261218-1806',BUILDNOTE='行事曆：公司休假除了瑤，其他人照順序補位。';
 function updBar(html,btn){let b=el('updbar');if(!b){b=document.createElement('div');b.id='updbar';document.body.appendChild(b)}
  b.innerHTML=`<div>${html}</div>${btn?'<button type="button" id="updgo">重新整理</button>':''}<button type="button" id="updx" aria-label="關閉">✕</button>`;b.hidden=false}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#updgo')){location.reload();return}if(e.target.closest&&e.target.closest('#updx')){el('updbar').hidden=true}});
