@@ -290,7 +290,7 @@ table.hl td{text-align:left;font-weight:400}
 #v-lcalc .lnc h3{color:#1d5f86}#v-lcalc table,#v-lcalc th,#v-lcalc td{background:transparent!important;color:#222!important;border-color:#d6e3ec!important}#v-lcalc .lncmp thead th{background:#e6f1f8!important;color:#1d5f86!important}#v-lcalc .lncmp tbody th{color:#555!important}
 .lnlink{display:flex;flex-direction:column;gap:4px;text-decoration:none;border-left:8px solid #2a7fb0}.lnlink b{font-size:18px;color:#1d5f86}.lnlink span{font-size:14px;color:#555}#v-loan .lnlink b{color:#1d5f86!important}#v-loan .lnlink span{color:#555!important}
 .lnmine{border-left-color:#1f7a6d!important}#v-lcalc .lnmine b{color:#155a50!important;font-size:20px}#v-lcalc .lnmine span{color:#555!important}.lch{margin:18px 0 0;font-size:20px}
-#reloadbtn{position:fixed;top:calc(10px + env(safe-area-inset-top));right:12px;z-index:40;font:inherit;font-size:14px;font-weight:700;border:1px solid #c9d3e6;border-radius:999px;padding:6px 12px;background:#fff;color:#2d4f8f;box-shadow:0 2px 8px rgba(0,0,0,.12);cursor:pointer}
+
 #updbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;display:flex;align-items:center;gap:10px;background:#1f2a33;color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:640px;margin:0 auto}#updbar[hidden]{display:none}#updbar div{flex:1;display:flex;flex-direction:column;gap:2px}#updbar b{font-size:16px}#updbar span{font-size:13px;opacity:.85}#updbar button{font:inherit;font-weight:800;border:0;border-radius:10px;padding:8px 14px;cursor:pointer;background:#f2b705;color:#222;white-space:nowrap}#updbar #updx{background:transparent;color:#fff;padding:8px}
 .lnlock label{display:block;font-weight:700;margin:6px 0 10px}.lnlock input{display:block;font:inherit;font-size:20px;letter-spacing:.2em;width:100%;max-width:14em;box-sizing:border-box;padding:9px 10px;border:1px solid #bcd6d0;border-radius:10px;margin-top:6px;background:#fff;color:#222}.lnlock button{font:inherit;font-weight:800;font-size:17px;border:0;background:var(--lk);color:#fff;border-radius:12px;padding:10px 22px;cursor:pointer}
 .pwrap{--pk:#6b4fa0}
@@ -333,7 +333,7 @@ table.hl td{text-align:left;font-weight:400}
 
 </head>
 <body>
-<button type="button" id="reloadbtn" onclick="hardReload()" aria-label="重新整理">↻ 重新整理</button>
+
 <main class="wrap">
 
 <section class="view" id="v-top">
@@ -544,12 +544,12 @@ table.hl td{text-align:left;font-weight:400}
   --accent:#4cc3a5; --accent-ink:#06231b; --accent-soft:#163a31; --warn:#f0a45c; --warn-soft:#3a2716; --danger:#ff8a80; color-scheme:dark}
 *{box-sizing:border-box}
 .wrap{background:var(--bg);border-radius:16px;color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6}
-.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px calc(96px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px calc(24px + env(safe-area-inset-bottom,0px))}
 header.top{display:flex;flex-direction:column;gap:4px;padding-block:8px 16px}
 h1{font-size:26px;font-weight:900;margin:0;text-wrap:balance;letter-spacing:.02em}
 .sub{color:var(--muted);margin:0}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px));gap:4px;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
-nav.tabs button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;padding:10px 2px;font-size:14px;border-radius:10px;cursor:pointer;max-width:160px;width:100%;justify-self:center}
+nav.tabs{position:sticky;top:0;z-index:40;background:var(--surface);border:1px solid var(--line);border-radius:12px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px;gap:2px;margin:0 0 14px;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+nav.tabs button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;padding:9px 0;font-size:13.5px;white-space:nowrap;letter-spacing:-.02em;border-radius:10px;cursor:pointer;max-width:160px;width:100%;justify-self:center}
 nav.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 section.panel{display:flex;flex-direction:column;gap:14px}
@@ -648,7 +648,7 @@ ul.plain{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px}
 .store{font-size:12px;color:var(--muted)}
 @media (max-width:520px){.daytabs{grid-template-columns:repeat(2,1fr)} h1{font-size:22px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-#coolbar{position:fixed;left:8px;right:8px;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:var(--surface);color:inherit;border:1px solid var(--line,#ccc);box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:620px;margin:0 auto}
+#coolbar{position:fixed;left:8px;right:8px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:var(--surface);color:inherit;border:1px solid var(--line,#ccc);box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:620px;margin:0 auto}
 .mg{margin:14px 0 0;font-size:15px}.mlist{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:8px 0 14px}.mrow{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:12px 14px;border-top:1px solid var(--line);background:var(--surface)}.mlist>.mrow:first-child{border-top:0}.mname{font-size:16px;display:flex;flex-direction:column;gap:2px}.mw{display:flex;flex-direction:column;gap:6px;margin-top:4px}.mname{flex:1;min-width:0}.mwrow{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);padding-top:2px}.mwv{color:var(--muted);white-space:nowrap}.mwv b{color:var(--ink);font-size:15px}.mwin{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.mwin label{display:flex;align-items:center;gap:3px}.mwin i{font-style:normal;font-size:11px;color:var(--muted)}.mwin .btn{padding:2px 9px;min-width:34px}.mwin{gap:5px}.mwin{color:var(--ink)}.mwin input{width:50px;font:inherit;font-size:15px;padding:3px 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.mlist .look{padding:10px 14px;border-top:1px solid var(--line)}
 .tiny{font-size:13px;margin:0}
 .daytabs.main{grid-template-columns:1fr 1fr}.daytabs.main button{padding:12px 14px}.daytabs.main b{font-size:17px}
@@ -2565,7 +2565,7 @@ function lcRender(){const v=el('v-lcalc');if(!v)return;v.innerHTML=`<a class="ba
 document.addEventListener('input',e=>{const t=e.target;if(!t||!t.closest||!t.closest('#v-lcalc'))return;const k={lca:'amt',lcr:'rate',lcy:'yrs',lcg:'grace'}[t.id];if(!k)return;LC[k]=+t.value;if(k==='yrs')document.querySelectorAll('#v-lcalc .lcyr').forEach(b=>b.classList.toggle('on',+b.dataset.y===LC.yrs));lcCalc()});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#v-lcalc .lcyr');if(!b)return;LC.yrs=+b.dataset.y;el('lcy').value=LC.yrs;document.querySelectorAll('#v-lcalc .lcyr').forEach(x=>x.classList.toggle('on',x===b));lcCalc()});
 /* 新版通知 */
-const BUILD='20261221-0035',BUILDNOTE='健身指南的設定改成一排四個下拉選單（這次、課表、時間、強度），一直顯示不收起。';
+const BUILD='20261221-0050',BUILDNOTE='健身指南的「今天練、我的機器、紀錄、動作庫、規則」移到上方；右上角的「重新整理」按鈕也拿掉了。';
 async function hardReload(){const b=el('reloadbtn');if(b)b.textContent='更新中…';try{await Promise.all([fetch(location.href.split('#')[0],{cache:'reload'}),fetch('version.json',{cache:'reload'})])}catch(e){}try{if(window.caches)for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.reload()}
 function updBar(html,btn){let b=el('updbar');if(!b){b=document.createElement('div');b.id='updbar';document.body.appendChild(b)}
  b.innerHTML=`<div>${html}</div>${btn?'<button type="button" id="updgo">重新整理</button>':''}<button type="button" id="updx" aria-label="關閉">✕</button>`;b.hidden=false}
