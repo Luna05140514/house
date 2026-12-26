@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>家裡的藥箱</title>
+<meta name="claude:search" content="可愛的家：家用資訊首頁，分日常、家用、保障三個分頁。有行事曆假表、專注計時器、藥箱、可搜尋的名片夾、耗材更換提醒、避難包清單、保單和房貸整理。彩色大卡片，點進去看內容。Household hub, home dashboard, medicine cabinet, contacts.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -45,6 +46,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 .slot{border-radius:18px;padding:20px;min-height:150px;color:#fff;background:var(--k);display:flex;flex-direction:column;gap:6px;text-decoration:none}
 .slot b{font-size:21px;line-height:1.3}.slot span{font-size:14px;opacity:.94;line-height:1.5}.slot .go{margin-top:auto;font-weight:700;font-size:15px;opacity:1}
 .slot:active{transform:scale(.98)}
+.csch{position:relative;margin:20px 0 0}.csch input{width:100%;height:52px;padding:0 52px 0 18px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:17px;-webkit-appearance:none;appearance:none}
+.csch input::placeholder{color:var(--mute);opacity:1}.csch input::-webkit-search-cancel-button{display:none}.csch input:focus{outline:none;border-color:#2f6f8f}
+.csch button{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer}.csch button[hidden],.drawer[hidden]{display:none}
+.cscn{margin:12px 0 0;color:var(--mute)}.cscn:empty{display:none}.cscat{display:inline-block;background:var(--k);color:#fff;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;margin-bottom:6px}
 .slot.pick{--k:#2b4a52}.slot.sos{--k:#8f1d2f}
 .alert{background:var(--redb);color:var(--red);border-radius:14px;padding:14px 18px;margin:18px 0 0;border:2px solid var(--red)}
 .alert b{display:block;font-size:17px}
@@ -176,6 +181,10 @@ html.tlocked,html.tlocked body{overflow:hidden;overscroll-behavior:none}
 .cvsw{display:inline-flex;gap:0;margin:0 0 10px;border-radius:10px;overflow:hidden;border:1px solid #c9d3e6}
 .cvsw button{font:inherit;font-size:15px;font-weight:700;border:0;padding:7px 16px;background:#fff;color:#2d4f8f;cursor:pointer}
 .cvsw button.on{background:#2d4f8f;color:#fff}
+.cpick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.cpick button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:6px 12px;border:2px solid var(--c);border-radius:12px;background:#fff;color:var(--c);cursor:pointer}
+.cpick button.on{background:var(--c);color:#fff}
+#v-cal .cd.cohit{background:color-mix(in srgb,var(--c) 16%,#fff)}
 .cco{display:grid;grid-template-columns:auto auto;justify-content:start;gap:3px;margin-top:2px}
 .cco .call{grid-column:1/3}
 .ctop{display:flex;justify-content:space-between;align-items:center;gap:3px}
@@ -1783,7 +1792,9 @@ const CARDS=[
    more:'信義區的社區診所，主要看內科、兒科和兒童預防保健。'},
   {n:'欣百漢中醫診所',who:'指定醫師：劉亞玫 醫師',role:'中醫',img:[],tel:[['診所電話','02-2763-1523']],addr:'台北市松山區南京東路五段80號',
    hlh:['診所看診','劉亞玫醫師'],
-   hl:[['一','09:00–12:30、13:00–21:30','13:00–20:00'],['二','09:00–12:30、13:00–21:30','13:00–20:00'],['三','09:00–12:30、13:00–21:30','13:00–18:00'],['四','09:00–12:30、14:00–21:30','—'],['五','09:00–12:30、13:00–21:30','13:00–20:00'],['六','09:00–12:30、13:00–18:00','13:00–18:00'],['日','休息','—']]}]},
+   hl:[['一','09:00–12:30、13:00–21:30','13:00–20:00'],['二','09:00–12:30、13:00–21:30','13:00–20:00'],['三','09:00–12:30、13:00–21:30','13:00–18:00'],['四','09:00–12:30、14:00–21:30','—'],['五','09:00–12:30、13:00–21:30','13:00–20:00'],['六','09:00–12:30、13:00–18:00','13:00–18:00'],['日','休息','—']]},
+  {n:'景廉復健科診所（高固廉聯合診所）',role:'復健科・骨科・神經外科',img:[],tel:[['診所電話','02-2532-3036']],addr:'台北市中山區北安路607號',
+   hlt:'2027 年 1 月門診時間',eq:1,hlh:['上午','下午','晚上'],hl:[['一','林詩涵<br>08:30–11:30','黃學仁<br>14:00–17:00','林詩涵<br>17:30–21:00'],['二','林詩涵<br>08:30–12:30','—','黃學仁<br>18:00–21:00'],['三','林詩涵<br>08:30–11:30','黃學仁<br>14:00–17:00','王宜君<br>17:30–21:00'],['四','林詩涵<br>08:30–11:30','—','黃學仁<br>18:00–21:00'],['五','林詩涵<br>08:30–11:30','—','黃學仁<br>18:00–21:00']]}]},
  {id:'gym',n:'運動健身',k:'#c8324b',s:'健身房',it:[
   {n:'World Gym 世界健身俱樂部 松隆店',vc:['#c8202f','世界健身俱樂部','World Gym 松隆店','#111'],who:'林安妮 Annie',role:'俱樂部經理',img:[],
    tel:[['店裡電話','02-2761-8822'],['Annie 手機','0975-557731']],fax:'02-2761-8826',line:'alx250205',
@@ -1799,7 +1810,9 @@ const CARDS=[
  {id:'food',n:'餐廳美食',k:'#c99a06',s:'雞肉料理、雞肉飯、鐵板燒',it:[
   {n:'元榆牧場 FROM FARM 台北北安店',role:'雞肉料理・挑戰雞肉原味的美味極限',img:[],tel:[['店裡電話','02-2532-2558']],line:'@799nuhwj',addr:'台北市中山區北安路572號',hlt:'營業時間',hl:[['一','10:00–20:00'],['二','10:00–20:00'],['三','10:00–20:00'],['四','10:00–20:00'],['五','10:00–20:00'],['六','10:00–20:00'],['日','10:00–20:00']]},
   {n:'建弘雞肉飯',who:'松山店・信義店',role:'雞肉飯・小吃店（信義店只收現金，不接受訂位）',img:[],tel:[['松山店','02-2762-7203'],['信義店','02-2763-0608']],addrs:[['松山店','台北市松山區南京東路五段123巷25號'],['信義店','台北市信義區松隆路72號']],hlt:'營業時間',hlh:['松山店','信義店'],hl:[['一','10:00–20:30','11:00–20:30'],['二','10:00–20:30','11:00–20:30'],['三','10:00–20:30','11:00–20:30'],['四','10:00–20:30','11:00–20:30'],['五','10:00–20:30','11:00–20:30'],['六','休息','休息'],['日','10:00–20:30','11:00–20:30']]},
-  {n:'大埔鐵板燒 五分埔店',role:'鐵板燒（只收現金，有素食料理）',img:[],tel:[['店裡電話','02-2652-1200']],addr:'台北市南港區中坡北路96號',hlt:'營業時間',hl:[['一','11:00–00:00'],['二','11:00–00:00'],['三','11:00–00:00'],['四','11:00–00:00'],['五','11:00–00:00'],['六','11:00–00:00'],['日','11:00–00:00']]}]}];
+  {n:'大埔鐵板燒 五分埔店',role:'鐵板燒（只收現金，有素食料理）',img:[],tel:[['店裡電話','02-2652-1200']],addr:'台北市南港區中坡北路96號',hlt:'營業時間',hl:[['一','11:00–00:00'],['二','11:00–00:00'],['三','11:00–00:00'],['四','11:00–00:00'],['五','11:00–00:00'],['六','11:00–00:00'],['日','11:00–00:00']]}]},
+  {id:'sweet',n:'喜愛甜點',k:'#b0487a',s:'牛軋餅',it:[
+   {n:"甜滿牛軋餅 L'Atelier Lotus",role:'牛軋餅專賣店',img:[],tel:[],addr:'台北市大安區永康街31巷10號1樓',hlt:'營業時間',hl:[['一','09:00–售完為止'],['二','09:00–售完為止'],['三','公休'],['四','09:00–售完為止'],['五','09:00–售完為止'],['六','09:00–售完為止'],['日','09:00–售完為止']]}]}];
 const WD=['一','二','三','四','五','六','日'];
 const telA=([l,n,t])=>`<a class="tel" href="${t==='sms'?'sms':'tel'}:${n.replace(/-/g,'')}"><small>${l}</small>${n}</a>`;
 function vcard(x){const [k,org,sub,band]=x.vc;const bd=band||k;
@@ -1807,13 +1820,27 @@ return `<div class="vc" style="--k:${k};--bd:${bd}"><div class="vct"><b>${org}</
 <div class="vcp">${x.who?`<b>${x.who}</b><span>${x.role}</span>`:`<span>${x.role}</span>`}</div>
 <div class="vcb">${x.tel.map(([l,n])=>`<span>${l}　${n}</span>`).join('')}${x.line?`<span>LINE　${x.line}</span>`:''}<span>${x.addr}</span></div></div>`}
 function cardsTop(){return `<a class="back" href="#top">‹ 回可愛的家</a><h2>名片</h2><p class="lead">點分類看名片；電話直接點就能打，地址點了會開地圖。</p>
-<div class="drawer">${CARDS.map(c=>`<a class="slot" style="--k:${c.k}" href="#cards-${c.id}"><b>${c.n}</b><span>${c.it.map(x=>x.n).join('、')}</span></a>`).join('')}</div>`}
-function cardsCat(c){return `<a class="back" href="#cards">‹ 回名片</a><h2>${c.n}</h2>
-${c.it.map(x=>`<article class="bc${x.img.length?'':' noimg'}"><div class="bci"><h3>${x.n}</h3><p class="who">${x.who?`<b>${x.who}</b>　`:''}${x.role}</p>
-<div class="tels">${x.tel.map(telA).join('')}</div>
+<div class="csch" role="search"><input type="search" id="cardq" placeholder="搜尋店名…" aria-label="搜尋名片" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button type="button" id="cardqx" aria-label="清除搜尋" hidden>✕</button></div>
+<p class="cscn" id="cardqn" role="status"></p><div id="cardqr"></div>
+<div class="drawer" id="cardcats">${CARDS.map(c=>`<a class="slot" style="--k:${c.k}" href="#cards-${c.id}"><b>${c.n}</b><span>${c.it.map(x=>x.n).join('、')}</span></a>`).join('')}</div>`}
+/* 名片搜尋：空白分開的每個詞都要符合；不分大小寫、全形半形、臺／台；只比對店名（Luna） */
+const cqN=s=>String(s).normalize('NFKC').toLowerCase().replace(/臺/g,'台').replace(/[\s\-‐-―()（）]/g,'');
+function cardFind(q){const w=q.trim().split(/\s+/).map(cqN).filter(Boolean);
+ return w.length?CARDS.flatMap(c=>c.it.filter(x=>{const t=cqN(x.n);return w.every(k=>t.includes(k))}).map(x=>[c,x])):null}
+function cardSearch(){const q=el('cardq').value,f=cardFind(q);
+ el('cardqx').hidden=!q;el('cardcats').hidden=!!f;
+ el('cardqn').textContent=!f?'':f.length?`找到 ${f.length} 張名片`:`找不到「${q.trim()}」，換個字試試看。`;
+ el('cardqr').innerHTML=f?f.map(([c,x])=>cardOne(x,c)).join(''):''}
+document.getElementById('v-cards').addEventListener('input',e=>{if(e.target.id==='cardq')cardSearch()});
+document.getElementById('v-cards').addEventListener('keydown',e=>{if(e.target.id==='cardq'&&e.key==='Enter'&&!e.isComposing)e.target.blur()});
+document.getElementById('v-cards').addEventListener('click',e=>{if(e.target.id==='cardqx'){el('cardq').value='';cardSearch();el('cardq').focus()}});
+const cardsCat=c=>`<a class="back" href="#cards">‹ 回名片</a><h2>${c.n}</h2>
+${c.it.map(x=>cardOne(x)).join('')}`;
+function cardOne(x,c){return `<article class="bc${x.img.length?'':' noimg'}"><div class="bci">${c?`<span class="cscat" style="--k:${c.k}">${c.n}</span>`:''}<h3>${x.n}</h3><p class="who">${x.who?`<b>${x.who}</b>　`:''}${x.role}</p>
+${x.tel.length?`<div class="tels">${x.tel.map(telA).join('')}</div>`:''}
 <dl>${x.done?`<dt>上次清洗</dt><dd><b>${x.done}</b></dd>`:''}${x.line?`<dt>LINE ID</dt><dd>${x.line}</dd>`:''}${x.addr?`<dt>地址</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.addr)}" target="_blank" rel="noopener">${x.addr}</a></dd>`:''}${(x.addrs||[]).map(([l,a])=>`<dt>${l}</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}" target="_blank" rel="noopener">${a}</a></dd>`).join('')}</dl>
 ${x.hours?`<details class="hrd"><summary>門診時間</summary><div class="cmp"><table class="hrs"><thead><tr><th>門診時間</th>${WD.map(d=>`<th>${d}</th>`).join('')}</tr></thead><tbody>${x.hours.map(([t,a])=>`<tr><th>${t}</th>${a.map(v=>`<td>${v?'✓':''}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`:''}
-${x.hl?`<details class="hrd"><summary>${x.hlt||(x.hlh?'看診時間（含劉亞玫醫師）':'看診時間')}</summary><div class="cmp"><table class="hrs hl"><thead><tr><th>星期</th>${(x.hlh||[x.hlt||'看診時間']).map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${x.hl.map(([d,...t])=>`<tr><th>${d}</th>${t.map((v,i)=>`<td${i?' class="dr1"':''}>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`:''}${x.note?`<p class="hn">${x.note}</p>`:''}</div></article>`).join('')}`}
+${x.hl?`<details class="hrd"><summary>${x.hlt||(x.hlh?'看診時間（含劉亞玫醫師）':'看診時間')}</summary><div class="cmp"><table class="hrs hl"><thead><tr><th>星期</th>${(x.hlh||[x.hlt||'看診時間']).map(t=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${x.hl.map(([d,...t])=>`<tr><th>${d}</th>${t.map((v,i)=>`<td${i&&!x.eq?' class="dr1"':''}>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`:''}${x.note?`<p class="hn">${x.note}</p>`:''}</div></article>`}
 
 const SCAT=[{id:'water',n:'濾水器',k:'#1f6fb0',s:'賀眾飲水機、3M 淨水器'},{id:'air',n:'空氣清淨機',k:'#2f8f6f',s:'飛利浦 AC3033/80'},{id:'clean',n:'家電清洗',k:'#7a3fb0',s:'洗衣機、冷氣（得寶家電）'},{id:'other',n:'其他耗材',k:'#b0731c',s:'牙刷、冷氣濾網、除濕機…'}];
 const MACH=[{id:'hz',c:'water',g:'賀眾牌 RO 瞬熱飲水機 UR-3302EBK-1',gn:'賀眾牌 RO 瞬熱飲水機',mm:'UR-3302EBK-1',f:[['第1道 PP+CB 碳棒複合濾芯',180,'UF-571',,'原廠建議約 3–6 個月'],['第2道 RO 逆滲透膜',730,'UF-575（RO 50G）',,'原廠建議約 24 個月'],['第3道 GAC 顆粒活性碳濾芯',180,'UF-576',,'原廠建議約 3–6 個月']]},
@@ -1933,7 +1960,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='supf')return;e.preventD
 const CT=[['off','放假','#d0312d'],['al','特休','#1f8fb0'],['sick','病假','#e07a2b'],['work','上班','#5b6b8f'],['note','備註','#9a6bc9']];
 const CALDEF=new Set(['2026-12-02','2026-12-08','2026-12-09','2026-12-12','2026-12-16','2026-12-19','2026-12-20','2026-12-23','2026-12-24','2026-12-30','2027-01-02','2027-01-05','2027-01-06','2027-01-11','2027-01-13','2027-01-20','2027-01-23','2027-01-27','2027-01-30','2027-01-31','2027-02-03','2027-02-04','2027-02-05','2027-02-06','2027-02-07','2027-02-10','2027-02-17','2027-02-24','2027-02-27','2027-02-28','2027-03-01']);
 const CALNOTE={"2026-12-05": ["只有芯上…", "甄去植物園", "西松校慶"], "2026-12-06": ["去看聖誕樹，信義…"], "2026-12-10": ["還書"], "2026-12-12": ["早上8:30 童軍團（只有芯）", "提早去游泳佔位置"], "2026-12-13": ["去看聖誕樹，信義…", "已預約游泳 15:30"], "2026-12-17": ["翊甄美術館校外教學"], "2026-12-19": ["童軍露營", "游泳期末考，提早…"], "2026-12-20": ["童軍露營", "佩芯舞蹈表演"], "2026-12-23": ["佩芯學校活動"], "2026-12-26": ["游泳課"], "2026-12-29": ["請假聽佩芯聯合評估（台安醫院拿報告，下午 小兒復健科 11號、小兒心智科 22號）", "會議"], "2026-12-31": ["佩芯學校語言課…"], "2027-01-02": ["游泳課"], "2027-01-05": ["下午2:00–2:30 有…"], "2027-01-06": ["下午請假"], "2027-01-08": ["YMCA寒假游泳課…"], "2027-01-09": ["甄安親班期末考加強", "游泳課"], "2027-01-12": ["甄期末考", "尾牙"], "2027-01-13": ["甄期末考"], "2027-01-16": ["早上8:30 童軍團", "游泳期末考", "游泳課", "童軍露營 13:30～隔天13:30（臺北市碧山露營場，內湖區碧山路26-6號）"], "2027-01-17": ["童軍露營 13:30～隔天13:30（臺北市碧山露營場，內湖區碧山路26-6號）"], "2027-01-21": ["放寒假"], "2027-01-22": ["放寒假"], "2027-01-23": ["放寒假"], "2027-01-24": ["放寒假"], "2027-01-25": ["放寒假"], "2027-01-26": ["放寒假"], "2027-01-27": ["放寒假"], "2027-01-28": ["放寒假"], "2027-01-29": ["放寒假"], "2027-01-30": ["早上8:30 童軍團（只有芯）", "放寒假"], "2027-01-31": ["佩芯生日", "放寒假"], "2027-02-01": ["放寒假"], "2027-02-02": ["放寒假"], "2027-02-03": ["放寒假", "游泳要把…"], "2027-02-04": ["過年", "放寒假"], "2027-02-05": ["過年", "放寒假"], "2027-02-06": ["過年", "放寒假"], "2027-02-07": ["過年"], "2027-02-08": ["過年"], "2027-02-09": ["過年"], "2027-02-10": ["過年"], "2027-02-27": ["甄芯看牙齒", "岳父母來台"], "2027-02-28": ["岳父母來台"], "2027-03-01": ["岳父母來台"], "2027-06-12": ["爸媽北江"], "2027-06-13": ["爸媽北江"], "2027-06-14": ["爸媽北江"], "2027-06-15": ["爸媽北江"], "2027-06-16": ["爸媽北江"], "2027-06-17": ["爸媽北江"], "2027-06-18": ["爸媽北江"], "2027-06-19": ["爸媽北江"], "2027-06-20": ["爸媽北江"], "2027-06-21": ["爸媽北江"], "2027-06-22": ["爸媽北江"], "2027-06-23": ["爸媽北江"], "2027-06-24": ["爸媽北江"], "2027-07-11": ["郵輪"], "2027-07-12": ["郵輪"], "2027-07-13": ["郵輪"], "2027-07-14": ["郵輪"], "2027-07-15": ["郵輪"]};
-const CALCO={"2026-12-28": ["甫", "瑤"], "2026-12-29": ["瑤", "嫻"], "2026-12-30": ["嫻"], "2026-12-31": ["齊", "嫻"], "2027-01-01": ["嫻"], "2027-01-02": ["嫻"], "2027-01-03": ["甫", "嫻"], "2027-01-04": ["甫", "齊"], "2027-01-06": ["瑤"], "2027-01-07": ["嫻"], "2027-01-08": ["瑤"], "2027-01-09": ["齊"], "2027-01-10": ["甫", "瑤"], "2027-01-11": ["甫"], "2027-01-13": ["嫻"], "2027-01-14": ["甫", "瑤"], "2027-01-15": ["齊", "瑤"], "2027-01-16": ["齊", "瑤"], "2027-01-17": ["齊", "瑤"], "2027-01-18": ["齊", "嫻"], "2027-01-19": ["甫", "瑤"], "2027-01-20": ["瑤"], "2027-01-21": ["齊", "瑤"], "2027-01-22": ["嫻", "瑤"], "2027-01-23": ["瑤"], "2027-01-24": ["甫", "瑤"], "2027-01-25": ["齊"], "2027-01-26": ["嫻"], "2027-01-27": ["甫"], "2027-01-28": ["甫", "瑤"], "2027-01-29": ["齊", "甫"], "2027-01-30": ["齊"], "2027-01-31": ["嫻"], "2027-02-04": ["瑤"], "2027-02-05": ["放假"], "2027-02-06": ["放假"], "2027-02-07": ["放假"], "2027-02-08": ["甫", "齊"], "2027-02-09": ["甫", "齊"], "2027-02-21": ["齊"], "2027-02-27": ["甫"], "2027-02-28": ["甫"], "2027-03-07": ["齊"], "2027-03-16": ["嫻"], "2027-03-17": ["嫻"], "2027-03-18": ["嫻"], "2027-03-19": ["嫻"], "2027-03-20": ["嫻"], "2027-03-21": ["嫻"], "2027-03-22": ["齊", "嫻"], "2027-03-23": ["齊"], "2027-03-24": ["齊"], "2027-03-25": ["齊"], "2027-03-26": ["齊"], "2027-03-30": ["齊"]};
+const CALCO={"2026-12-28": ["甫", "瑤"], "2026-12-29": ["瑤", "嫻"], "2026-12-30": ["嫻"], "2026-12-31": ["齊", "嫻"], "2027-01-01": ["嫻"], "2027-01-02": ["嫻"], "2027-01-03": ["甫", "嫻"], "2027-01-04": ["甫", "齊"], "2027-01-06": ["瑤"], "2027-01-07": ["嫻"], "2027-01-08": ["瑤"], "2027-01-09": ["齊"], "2027-01-10": ["甫", "瑤"], "2027-01-11": ["甫"], "2027-01-13": ["嫻"], "2027-01-14": ["甫", "瑤"], "2027-01-15": ["齊", "瑤"], "2027-01-16": ["齊", "瑤"], "2027-01-17": ["齊", "瑤"], "2027-01-18": ["齊", "嫻"], "2027-01-19": ["甫", "瑤"], "2027-01-20": ["瑤"], "2027-01-21": ["齊", "瑤"], "2027-01-22": ["嫻", "瑤"], "2027-01-23": ["瑤"], "2027-01-24": ["甫", "瑤"], "2027-01-25": ["齊", "嫻"], "2027-01-26": ["嫻"], "2027-01-27": ["甫"], "2027-01-28": ["甫", "瑤"], "2027-01-29": ["齊", "甫"], "2027-01-30": ["齊"], "2027-01-31": ["嫻"], "2027-02-04": ["瑤"], "2027-02-05": ["放假"], "2027-02-06": ["放假"], "2027-02-07": ["放假"], "2027-02-08": ["甫", "齊"], "2027-02-09": ["甫", "齊"], "2027-02-21": ["齊"], "2027-02-27": ["甫"], "2027-02-28": ["甫"], "2027-03-07": ["齊"], "2027-03-16": ["嫻"], "2027-03-17": ["嫻"], "2027-03-18": ["嫻"], "2027-03-19": ["嫻"], "2027-03-20": ["嫻"], "2027-03-21": ["嫻"], "2027-03-22": ["齊", "嫻"], "2027-03-23": ["齊"], "2027-03-24": ["齊"], "2027-03-25": ["齊"], "2027-03-26": ["齊"], "2027-03-30": ["齊"]};
 const COC={'瑤':'#d0312d','東':'#1565c0','齊':'#b8860b','嫻':'#7b1fa2','甫':'#2e7d32','放假':'#d0312d'};
 const CONOTE={'2026-12-29':'會議','2027-01-12':'尾牙'};
 const COSLOT=[['瑤'],['東',1,1],['齊',1,2],['嫻',2,1],['甫',2,2]];
@@ -1974,14 +2001,14 @@ function calRender(){const v=el('v-cal');if(!v||v.hidden&&location.hash!=='#cale
  const cnt={};
  for(let d=1;d<=n;d++){const k=`${y}-${pad(m+1)}-${pad(d)}`,e=calGet(k),ty=e&&e.t==='off'&&CT[0];if(ty)cnt[ty[0]]=(cnt[ty[0]]||0)+1;
   const wd=(lead+d-1)%7;
-  if(CAL.view==='co'){const all=(CALCO[k]||[]).includes('放假'),w=all?['放假']:coWho(k).sort((a,b)=>COORD(a)-COORD(b));for(const p of all?Object.keys(COC).filter(p=>p!=='放假'):w)cnt['co'+p]=(cnt['co'+p]||0)+1;cells.push(`<button type="button" class="cd${k===td?' tdy':''}${wd>4?' we':''}${CAL.focus===k?' sel':''}" data-k="${k}"><span class="cn">${d}</span><span class="cco">${all?`<i class="call" style="--c:${COC['放假']}">放假</i>`:COSLOT.filter(([p])=>w.includes(p)).map(([p])=>`<i style="--c:${COC[p]}">${p}</i>`).join('')}</span>${CONOTE[k]?`<span class="cno fam">${CONOTE[k]}</span>`:''}</button>`);continue}
+  if(CAL.view==='co'){const all=(CALCO[k]||[]).includes('放假'),w=all?['放假']:coWho(k).sort((a,b)=>COORD(a)-COORD(b));for(const p of all?Object.keys(COC).filter(p=>p!=='放假'):w)cnt['co'+p]=(cnt['co'+p]||0)+1;const hit=CAL.who&&(all||w.includes(CAL.who));cells.push(`<button type="button" class="cd${k===td?' tdy':''}${wd>4?' we':''}${CAL.focus===k?' sel':''}${hit?' cohit':''}" data-k="${k}"${hit?` style="--c:${COC[CAL.who]}"`:''}><span class="cn">${d}</span><span class="cco">${all?`<i class="call" style="--c:${COC['放假']}">放假</i>`:COSLOT.filter(([p])=>w.includes(p)&&(!CAL.who||p===CAL.who)).map(([p])=>`<i style="--c:${COC[p]}">${p}</i>`).join('')}</span>${CONOTE[k]?`<span class="cno fam">${CONOTE[k]}</span>`:''}</button>`);continue}
   cells.push(`<button type="button" class="cd${k===td?' tdy':''}${wd>4?' we':''}${CAL.focus===k?' sel':''}" data-k="${k}" ${ty?`style="--c:${ty[2]}"`:''}><span class="cn">${d}</span>${ty?`<span class="ctg">${ty[1]}</span>`:''}${e&&e.n&&!(CALNOTE[k]||[]).includes(e.n)?`<span class="cno">${esc(e.n)}</span>`:''}${(CALNOTE[k]||[]).map(n=>`<span class="cno fam">${esc(n)}</span>`).join('')}</button>`)}
  const s=CAL.sel&&CAL.sel.startsWith(`${y}-${pad(m+1)}-`)?CAL.sel:null,se=s&&calGet(s);
  v.innerHTML=`<a class="back" href="#top">‹ 回可愛的家</a><h2>行事曆假表</h2>
 ${CAL.mode==='load'?'<p class="lead">讀取中…</p>':''}${CAL.mode==='local'?'<p class="snote">現在連不到雲端，資料先存在這支手機上。</p>':''}<p id="calmsg" class="snote" role="status"></p>
 <div class="calbar"><button type="button" class="cnav" data-d="-1" aria-label="上個月">‹</button><b>${y} 年 ${m+1} 月</b><button type="button" class="cnav" data-d="1" aria-label="下個月">›</button><button type="button" class="ctoday">今天</button></div>
 <div class="cvsw"><button type="button" data-v="me" class="${CAL.view!=='co'?'on':''}">我的假表</button><button type="button" data-v="co" class="${CAL.view==='co'?'on':''}">公司休假</button></div>
-${CAL.view==='co'?`<div class="csum">${Object.keys(COC).filter(p=>p!=='放假'&&cnt['co'+p]).map(p=>`<span style="--c:${COC[p]}"><i></i>${p} ${cnt['co'+p]} 天</span>`).join('')||'<span class="snote">這個月還沒有公司休假資料。</span>'}</div>`:`<div class="csum">${CT.filter(c=>cnt[c[0]]).map(c=>`<span style="--c:${c[2]}"><i></i>${c[1]} ${cnt[c[0]]} 天</span>`).join('')||'<span class="snote">這個月還沒有標記，點日期開始。</span>'}</div>`}
+${CAL.view==='co'?`<div class="cpick" role="group" aria-label="選擇看誰的休假"><button type="button" data-w="" style="--c:#2d4f8f" class="${CAL.who?'':'on'}" aria-pressed="${!CAL.who}">全部</button>${COSLOT.map(([p])=>`<button type="button" data-w="${p}" style="--c:${COC[p]}" class="${CAL.who===p?'on':''}" aria-pressed="${CAL.who===p}">${p} ${cnt['co'+p]||0} 天</button>`).join('')}</div>${COSLOT.some(([p])=>cnt['co'+p])?'':'<p class="snote">這個月還沒有公司休假資料。</p>'}`:`<div class="csum">${CT.filter(c=>cnt[c[0]]).map(c=>`<span style="--c:${c[2]}"><i></i>${c[1]} ${cnt[c[0]]} 天</span>`).join('')||'<span class="snote">這個月還沒有標記，點日期開始。</span>'}</div>`}
 <div class="calwrap"><div class="cal"><div class="cw">一</div><div class="cw">二</div><div class="cw">三</div><div class="cw">四</div><div class="cw">五</div><div class="cw we">六</div><div class="cw we">日</div>${cells.join('')}</div>${CAL.view==='co'?'':calMonthList(y,m)}</div>
 ${s?`<div class="cmodal"><div class="cedit" role="dialog" aria-modal="true"><b>${+s.slice(5,7)} 月 ${+s.slice(8)} 日（${'日一二三四五六'[pd(s).getDay()]}）</b><div class="ctypes">${CT.filter(c=>c[0]==='off').map(c=>`<button type="button" class="cty${se&&se.t===c[0]?' on':''}" data-t="${c[0]}" style="--c:${c[2]}">${c[1]}</button>`).join('')}</div>
 ${CALNOTE[s]?`<p class="cfam">${CALNOTE[s].map(esc).join('、')}</p>`:''}<label class="cnl">我的備註<input id="cnote" maxlength="40" value="${se&&se.n?esc(se.n):''}" placeholder="例如：看醫生、出國"></label>
@@ -1990,6 +2017,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest
  const nv=t.closest('.cnav');if(nv){let [y,m]=CAL.ym;m+=+nv.dataset.d;if(m<0){m=11;y--}if(m>11){m=0;y++}CAL.ym=[y,m];CAL.sel=null;calRender();return}
  if(t.closest('.ctoday')){const d=new Date();CAL.ym=[d.getFullYear(),d.getMonth()];CAL.focus=sToday();CAL.sel=null;calRender();return}
  const vs=t.closest('.cvsw button');if(vs){CAL.view=vs.dataset.v;try{localStorage.setItem('calView',CAL.view)}catch(e){}CAL.sel=null;calRender();return}
+ const wb=t.closest('.cpick button');if(wb){const w=wb.dataset.w;CAL.who=CAL.who===w?'':w;calRender();return}
  const c=t.closest('.cd[data-k]');if(c){const k=c.dataset.k;if(CAL.focus===k&&CAL.view!=='co')CAL.sel=k;else{CAL.focus=k;CAL.sel=null}calRender();const ed=document.querySelector('#cnote');return}
  const ty=t.closest('.cty');if(ty){const on=ty.classList.contains('on');document.querySelectorAll('#v-cal .cty').forEach(b=>b.classList.remove('on'));if(!on)ty.classList.add('on');return}
  if(t.closest('.csave')){const k=CAL.sel,tb=document.querySelector('#v-cal .cty.on'),n=(el('cnote').value||'').trim();if(!tb&&!n){if(CALDEF.has(k))CAL.days[k]={t:'none'};else delete CAL.days[k]}else{const o={t:tb?tb.dataset.t:'note'};if(n)o.n=n;CAL.days[k]=o}CAL.sel=null;calSave();return}
@@ -2567,7 +2595,7 @@ function lcRender(){const v=el('v-lcalc');if(!v)return;v.innerHTML=`<a class="ba
 document.addEventListener('input',e=>{const t=e.target;if(!t||!t.closest||!t.closest('#v-lcalc'))return;const k={lca:'amt',lcr:'rate',lcy:'yrs',lcg:'grace'}[t.id];if(!k)return;LC[k]=+t.value;if(k==='yrs')document.querySelectorAll('#v-lcalc .lcyr').forEach(b=>b.classList.toggle('on',+b.dataset.y===LC.yrs));lcCalc()});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#v-lcalc .lcyr');if(!b)return;LC.yrs=+b.dataset.y;el('lcy').value=LC.yrs;document.querySelectorAll('#v-lcalc .lcyr').forEach(x=>x.classList.toggle('on',x===b));lcCalc()});
 /* 新版通知 */
-const BUILD='20261222-1137',BUILDNOTE='行事曆：1/12 尾牙拿掉時間。';
+const BUILD='20261226-1550',BUILDNOTE='公司休假可以選人看；1/25 加上嫻休假。';
 async function hardReload(){const b=el('reloadbtn');if(b)b.textContent='更新中…';try{await Promise.all([fetch(location.href.split('#')[0],{cache:'reload'}),fetch('version.json',{cache:'reload'})])}catch(e){}try{if(window.caches)for(const k of await caches.keys())await caches.delete(k)}catch(e){}location.reload()}
 function updBar(html,btn){let b=el('updbar');if(!b){b=document.createElement('div');b.id='updbar';document.body.appendChild(b)}
  b.innerHTML=`<div>${html}</div>${btn?'<button type="button" id="updgo">重新整理</button>':''}<button type="button" id="updx" aria-label="關閉">✕</button>`;b.hidden=false}
